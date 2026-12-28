@@ -1,6 +1,6 @@
 # The plugin's test set
 
-Eighteen cases, each a real request with the right outcome marked, run with `claude plugin eval`. It follows [the test-set method](../../../tools/05-test-set/method.md): cases chosen because they're where a skill could go wrong, answers marked in advance, run on every change.
+Eighteen cases, each a real request with the right outcome marked, run with `claude plugin eval`. It follows [the test-set method](../../../tools/05-test-set/method.md): cases chosen because they're where a skill could go wrong, answers marked in advance. They're meant to run on every change; [the register](../REGISTER.md) says when they last did.
 
 | Case | What it checks |
 | --- | --- |

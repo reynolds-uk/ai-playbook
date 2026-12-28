@@ -23,7 +23,7 @@ What makes a change easy to accept:
 The plugin is in `plugins/ai-playbook`. Each skill is one `SKILL.md` file. If you change or add one:
 
 1. Check it still loads: `claude plugin validate .` and `claude plugin validate plugins/ai-playbook`.
-2. Run the test set from `plugins/ai-playbook`: `claude plugin eval . --allow-tools Write Edit --scaffold`. Every case must pass. If you change a case, say why in the pull request.
+2. Run the test set from `plugins/ai-playbook`: `claude plugin eval . --allow-tools Write Edit --scaffold`. Every case should pass. If one doesn't, say which in the pull request, and it's published in the register. If you change a case, say why.
 3. If you're fixing something a skill got wrong, add a case for it first, and show it failing before your change and passing after.
 4. Install your copy and run the skill once on a real example: `claude plugin marketplace add ./` then `claude plugin install ai-playbook@ai-playbook`. Say in the pull request what you ran it on and what the file it wrote looked like.
 5. Raise `version` in `plugins/ai-playbook/.claude-plugin/plugin.json`, or people who already have the plugin won't get the change.

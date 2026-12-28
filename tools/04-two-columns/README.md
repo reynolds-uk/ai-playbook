@@ -12,6 +12,10 @@ Both columns, together, with a name against every banked line. If you're given a
 
 The reasoning is in [If the AI becomes the business, what is the business?](https://ai.valuecreator.io/read/value#claimed-vs-banked)
 
+## Others on the same ground
+
+- **Forvis Mazars**, writing for financial services, say released capacity stays an estimate until it changes a hiring plan, contractor spend, throughput or the expense ratio. [Read it](https://www.forvismazars.com/uk/en/insights/financial-services-insights/the-economics-of-intelligence), November 2026.
+
 ## Files
 
 - [`claimed-banked.csv`](claimed-banked.csv): the ledger, with example rows to delete.

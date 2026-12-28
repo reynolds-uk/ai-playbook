@@ -12,6 +12,12 @@ The grid for one team, and a written decision about which work you're keeping fo
 
 The reasoning is in [The bottom was the training programme](https://ai.valuecreator.io/read/people#grid). For a worked example, [A junior's week](https://ai.valuecreator.io/read/a-juniors-week) sorts one first-year role through the grid, step by step.
 
+## Others on the same ground
+
+- **Sumin Yu and Taesup Moon** interviewed new and senior software engineers in South Korea and found the work juniors used to learn from being absorbed by seniors working with AI. [Read it](https://arxiv.org/abs/2607.17067), July 2026.
+- **Mikayla Afolabi** sorts work by how much it teaches. [Read it](https://mikaylaafolabi.substack.com/p/what-happens-when-ai-removes-the), 4th September 2026.
+- **Dan Fitzpatrick** asks what doing a task badly taught the person who used to do it. [Read it](https://theaieducator.io/insights/posts/what-happens-to-entry-level-work), 13th September 2026.
+
 ## Files
 
 - [`grid.md`](grid.md): the grid and what to do in each box.
