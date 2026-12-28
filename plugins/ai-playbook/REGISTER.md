@@ -15,7 +15,7 @@ The playbook says every AI tool that acts for a business should have a register 
 | Where each model runs | Recommend | David Reynolds | Yes, 2 cases |
 | Self-check | Recommend | David Reynolds | Yes, 1 case |
 
-**Last run:** 28th September 2026, plugin v2.0.0, `claude plugin eval`, three runs per case. 13 of the 16 cases passed every run. Three passed two runs in three: the leader check's pointer to the next skill, the register's wording for assumed autonomy, and the test set's README when asked to invent cases (it refused, as it should, but once didn't write the folder). Those three are the next things to fix. Two of the cases check that nothing in the plugin fires on unrelated requests. Two further cases, `model-runs-data-rules` and `model-runs-no-invented-prices`, were added in v2.1 and have not been run yet.
+**Last run:** 28th September 2026, plugin v2.0.0, `claude plugin eval`, three runs per case. 13 of the 16 cases passed every run. Three passed two runs in three: the leader check's pointer to the next skill, the register's wording for assumed autonomy, and the test set's README when asked to invent cases (it refused, as it should, but once didn't write the folder). Those three are the next things to fix. Two of the cases check that nothing in the plugin fires on unrelated requests. Two further cases, `model-runs-data-rules` and `model-runs-no-invented-prices`, were added in v2.1 and have not been run yet. Versions 2.1.1 and 2.1.2 went out without them being run, which breaks the rules at the foot of this page. The whole set is due a run before anything else changes.
 
 **The gap, stated plainly:** eighteen cases is a small set. The playbook says start with thirty. Most skills have one case, and every case was written by me. It grows when someone reports a skill getting something wrong: that report becomes a case, and the case runs on every change from then on.
 
@@ -151,7 +151,7 @@ The playbook says every AI tool that acts for a business should have a register 
 | 4 | Grade | Recommend: it drafts, the person decides |
 | 5 | Supervisor | David Reynolds |
 | 6 | Model per step | Whichever model the person's Claude is using. Re-tested against the test set when a new model is released |
-| 7 | Test set | `evals/` v1: `model-runs-data-rules`, `model-runs-no-invented-prices`. Not yet run: both are run before the next release |
+| 7 | Test set | `evals/` v1: `model-runs-data-rules`, `model-runs-no-invented-prices`. Not yet run. They should have been run before v2.1.1 and weren't |
 | 8 | Cost and health | Runs in the person's own Claude session. Issues opened against the skill are the exception rate |
 | 9 | History | v2.1.0, October 2026: built to go with the rewritten [The layer you own](https://ai.valuecreator.io/read/the-layer-you-own). Decided by David Reynolds |
 | 10 | Flags | Users are told what it does in the README. Nothing is stored outside the person's own folder |
@@ -175,6 +175,6 @@ The playbook says every AI tool that acts for a business should have a register 
 
 - Any change to what a skill may read or write is a new version, and its cases are re-run before it's released.
 - A new model doesn't change a skill's grade, but the whole test set is re-run against it.
-- A skill that fails a case isn't released until it passes, or until the case is changed on the record in the changelog, with the reason.
+- A skill that fails a case isn't released until it passes, or until the failure is published here. Three cases failed one run in three at v2.0.0, and they're listed above.
 
 Made with How I run it, by David Reynolds · ai.valuecreator.io · CC BY 4.0

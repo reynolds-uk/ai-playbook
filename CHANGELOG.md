@@ -1,5 +1,9 @@
 # Changelog
 
+## December 2026
+
+- **Housekeeping, no skill changed.** The register now says that v2.1.1 and v2.1.2 were released without running two of the test cases. Two build scripts left in the root by mistake are gone. The README opens with a diagram.
+
 ## v2.1.2 · November 2026
 
 - **Wording only.** The playbook is now described for the people who run a business and have to decide where AI goes, not only whoever owns it day to day. The README no longer repeats the test results: the [register](plugins/ai-playbook/REGISTER.md) is the one place they live, and it now says which two cases have not been run yet. Dates in prose use ordinals. No skill changed.
