@@ -2,6 +2,10 @@
 
 Working tools for the people who run a business and have to decide where AI goes: where to point it, how to prove it works, who's on the hook, how to keep the judgement a business runs on, and what to sell because of it. By David Reynolds. The reasoning behind every tool is at [ai.valuecreator.io](https://ai.valuecreator.io).
 
+![The curriculum grid. Sort junior work by what the output is worth and by what doing it taught: automate it, a person decides, delete it, or keep a share.](images/curriculum-grid.png)
+
+*Tool 8, the curriculum grid. Free to use with a credit.*
+
 **Use it in Claude.** Ten of the exercises are a Claude plugin: each one interviews you, one question at a time, and writes a page you can keep. In Claude Code:
 
 ```
