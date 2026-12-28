@@ -2,7 +2,12 @@
 
 ## December 2026
 
-- **Housekeeping, no skill changed.** The register now says that v2.1.1 and v2.1.2 were released without running two of the test cases. Two build scripts left in the root by mistake are gone. The README opens with a diagram.
+- **Level with the site again.** Some tools on [ai.valuecreator.io](https://ai.valuecreator.io/how-i-run-it) had moved on and the files here hadn't. Tool 3 now says to be loose early and strict late, and tool 6 says which work the grades are for. The register template records where each model runs. Tool 11 owns what the business sells next as well as the savings. The words match: stop list, and grade criteria.
+- **Tool 12 has its own folder**, like the other eleven. The old file points to it.
+- **Others on the same ground.** Tools 4, 6 and 8 link to other people's work on the same questions, with dates.
+- **The README starts with who it's for** and shows part of a real result before it asks anyone to install anything.
+- **The plugin's README no longer says the test set runs on every change.** That's the rule, and it was broken for two releases.
+- **Housekeeping.** The register now says that v2.1.1 and v2.1.2 were released without running two of the test cases. Two build scripts left in the root by mistake are gone. The README opens with a diagram. No skill has changed this month.
 
 ## v2.1.2 · November 2026
 

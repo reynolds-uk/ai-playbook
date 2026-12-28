@@ -12,16 +12,16 @@ One person owns it, alongside their day job, with a named sponsor on the leaders
 
 - [ ] First agent, at Observe from day one
 - [ ] Register live, even with one row
-- [ ] Gate criteria written down
+- [ ] Grade criteria written down
 
 ## Month three
 
 - [ ] Promote to Recommend if the numbers say so
-- [ ] First scorecard and first kill list
+- [ ] First scorecard and first stop list
 - [ ] Decide: carry on or stop
 
 ## Published along the way
 
-The agent standard · the register · the gate criteria · the baseline · the first scorecard · the first kill list
+The agent standard · the register · the grade criteria · the baseline · the first scorecard · the first stop list
 
 The agent standard is the ten-field register page (tool 7), agreed as the rule every agent must meet. The scorecard is the two columns (tool 4), with each agent's grade and latest test-set score beside them.

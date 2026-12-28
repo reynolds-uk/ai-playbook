@@ -26,7 +26,7 @@ Answer each with the line that's closest to true. "I don't know" is a fair answe
 | Question | If it's a gap, start with |
 | --- | --- |
 | 1 | [The four questions](tools/01-four-questions/) and [delete, automate, augment](tools/02-delete-automate-augment/) |
-| 2 | [Where the revenue is](where-the-revenue-is.md), and [Pay for the outcome](https://ai.valuecreator.io/read/pay-for-the-outcome) on the site |
+| 2 | [Where the revenue is](tools/12-where-the-revenue-is/), and [Pay for the outcome](https://ai.valuecreator.io/read/pay-for-the-outcome) on the site |
 | 3 | [The two columns](tools/04-two-columns/) |
 | 4 | [The test set](tools/05-test-set/) |
 | 5, 6 | [The register](tools/07-register/) and [the grades and the gates](tools/06-grades-and-gates/) |

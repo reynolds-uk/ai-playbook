@@ -11,7 +11,7 @@ Count your ticks in each section. Fewer than half ticked in a section is where t
 - [ ] We deleted steps before automating any. *Evidence: the list of what we deleted.*
 - [ ] Every AI initiative has stop criteria written before work started. *Evidence: the gate sheet, dated.*
 - [ ] We took a baseline before building. *Evidence: the baseline figure and who agreed it.*
-- [ ] We've stopped something, and said so. *Evidence: the kill list.*
+- [ ] We've stopped something, and said so. *Evidence: the stop list.*
 
 ## Prove it · [tools 4 to 6](tools/)
 
@@ -42,7 +42,7 @@ Count your ticks in each section. Fewer than half ticked in a section is where t
 - [ ] We choose the model per step, not per workflow. *Evidence: the routing sheet.*
 - [ ] We know how much customer material leaves our control per case. *Evidence: the number.*
 - [ ] Cost per outcome is reconciled with finance. *Evidence: the reconciliation.*
-- [ ] One named person owns the register, the test set, the gate criteria and the decision record. *Evidence: their name, written down.*
+- [ ] One named person owns the register, the test set, the grade criteria and the decision record. *Evidence: their name, written down.*
 
 ## What we own · [the layer you own](architecture/the-layer-you-own.md)
 

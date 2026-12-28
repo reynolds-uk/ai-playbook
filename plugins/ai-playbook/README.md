@@ -1,6 +1,6 @@
 # AI playbook
 
-Working tools for the people who run a business and have to decide where AI goes: where to point it, how to prove it works, who's on the hook, and how to keep the judgement a business runs on. By David Reynolds. The reasoning behind each tool is at [ai.valuecreator.io](https://ai.valuecreator.io).
+Working tools for the people who run a business and have to decide where AI goes: where to point it, how to prove it works, who's on the hook, how to keep the judgement a business runs on, and what to sell because of it. By David Reynolds. The reasoning behind each tool is at [ai.valuecreator.io](https://ai.valuecreator.io).
 
 Each skill interviews you in plain English, one question at a time, and writes a page you can keep or take into a meeting. It suggests; you decide. It never invents a figure, a customer or a name: anything you don't know is written down as "unknown, find out".
 
@@ -38,7 +38,7 @@ Every skill writes into one folder, `ai-playbook/`, where you're working, and re
 
 ## Tested like the rest of the playbook
 
-The plugin has its own test set, as the playbook says every AI tool should: eighteen cases with the right outcome marked, run on every change with `claude plugin eval`. The register of the skills themselves, with their grade and last results, including what still fails, is in [REGISTER.md](https://github.com/reynolds-uk/ai-playbook/blob/main/plugins/ai-playbook/REGISTER.md).
+The plugin has its own test set, as the playbook says every AI tool should: eighteen cases with the right outcome marked, run with `claude plugin eval`. The rule is that they run on every change. I've broken it twice, and the register says when. The grade of each skill and the last results, including what still fails, are in [REGISTER.md](https://github.com/reynolds-uk/ai-playbook/blob/main/plugins/ai-playbook/REGISTER.md).
 
 ## More
 

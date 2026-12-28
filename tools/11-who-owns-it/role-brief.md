@@ -4,8 +4,9 @@
 
 - The register (tool 7)
 - The test sets (tool 5)
-- The gate criteria (tool 6)
+- The grade criteria (tool 6)
 - The record of decisions
+- What the business sells next because of AI (tool 12)
 
 ## Can
 
@@ -14,7 +15,7 @@
 
 ## Is measured on
 
-The banked column (tool 4), agreed with whoever runs the money.
+The banked column (tool 4), agreed with whoever runs the money. New revenue sits beside it in its own column, never added to the savings.
 
 ## Sits
 
