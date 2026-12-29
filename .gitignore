@@ -1,2 +1,4 @@
 apply-*.py
 dod.sh
+plugins/ai-playbook/evals/results/
+.DS_Store

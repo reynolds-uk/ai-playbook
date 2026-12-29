@@ -1,13 +1,21 @@
 # Changelog
 
-## December 2026
+## v2.2 · December 2026
+
+- **The register skill asks where each model runs**, and uses the words "assumed autonomy" when an agent acts without a test set.
+- **The leader check always ends with the skill to run next.**
+- **The test set skill won't make cases up, even when asked.** In testing, it did. It now says no, says why, and sets up the folder ready for real ones.
+- **The self-check points to tools 9 and 12.**
+- **The whole test set was run before this release**, including the two cases that had never been run. Two cases failed, and were put right and run again. Results are in [the register](plugins/ai-playbook/REGISTER.md).
+
+## December 2026, before v2.2
 
 - **Level with the site again.** Some tools on [ai.valuecreator.io](https://ai.valuecreator.io/how-i-run-it) had moved on and the files here hadn't. Tool 3 now says to be loose early and strict late, and tool 6 says which work the grades are for. The register template records where each model runs. Tool 11 owns what the business sells next as well as the savings. The words match: stop list, and grade criteria.
 - **Tool 12 has its own folder**, like the other eleven. The old file points to it.
 - **Others on the same ground.** Tools 4, 6 and 8 link to other people's work on the same questions, with dates.
 - **The README starts with who it's for** and shows part of a real result before it asks anyone to install anything.
 - **The plugin's README no longer says the test set runs on every change.** That's the rule, and it was broken for two releases.
-- **Housekeeping.** The register now says that v2.1.1 and v2.1.2 were released without running two of the test cases. Two build scripts left in the root by mistake are gone. The README opens with a diagram. No skill has changed this month.
+- **Housekeeping.** The register now says that v2.1.1 and v2.1.2 were released without running two of the test cases. Two build scripts left in the root by mistake are gone. The README opens with a diagram.
 
 ## v2.1.2 · November 2026
 
