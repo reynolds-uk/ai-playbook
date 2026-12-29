@@ -75,7 +75,7 @@ Write `ai-playbook/leader-check-<date>.md` with: the business in one line, the e
 
 For each gap, name the tool from How I run it that closes it (github.com/reynolds-uk/ai-playbook): 1 the four questions, 2 where the revenue is, 3 the two columns, 4 the test set, 6 the register, 7 the curriculum exercise, 8 the layer you own, 9 stages and gates.
 
-End the page with **Next, in Claude**: the one skill from this plugin that runs the starting point.
+Always end the page with **Next, in Claude**: the skill from this plugin that runs the starting point, written out in full as below. It goes in the file, not only in your reply.
 - Assuming: `/ai-playbook:test-set`, then `/ai-playbook:agent-register`.
 - Where you point it: `/ai-playbook:where-the-time-goes`. What it earns: `/ai-playbook:where-the-revenue-is`. What reaches the accounts: `/ai-playbook:two-columns`. What good looks like: `/ai-playbook:test-set`. Who's on the hook: `/ai-playbook:agent-register`. Where judgement comes from: `/ai-playbook:curriculum-grid`.
 - What you own and how you decide to scale have no skill yet: point to the layer you own and stages and gates in the repository.

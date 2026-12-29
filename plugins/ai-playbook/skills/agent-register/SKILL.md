@@ -40,10 +40,10 @@ Start with agents at Act, then Prepare. For each, fill the ten fields, asking on
 
 1. Identity and purpose: name, version, team, workflow
 2. May read, call, write (everything else denied)
-3. Must never: what it must never do or infer
+3. Must never: what it may look up, and what it must never do or infer
 4. Grade
 5. Supervisor: one named person. If they give a team or a role, ask for a name. If there isn't one, write "NONE: fix this first"
-6. Model per step
+6. Model per step: which model does which step, and where it runs (rented, licensed, hosted or run in-house)
 7. Test set: which, version, last score, or "none yet"
 8. Cost and health: cost per run, exception rate, drift
 9. History: changes of grade or permission, with date and who decided
@@ -58,5 +58,5 @@ Write `ai-playbook/register.md` with: a summary table first (agent, grade, super
 ## Rules
 
 - Never fill a supervisor field with anything but a person's name.
-- An agent at Prepare or Act with no test set has assumed its autonomy. Say so plainly in the gaps, and point to `/ai-playbook:test-set`.
+- An agent at Prepare or Act with no test set has assumed its autonomy. Say so in the gaps in those words ("assumed autonomy"), and point to `/ai-playbook:test-set`.
 - Any change to what an agent may read, call or write is a new version, and it starts again at Observe. A new model is re-tested against the test set, and the agent keeps its grade only if it passes.
