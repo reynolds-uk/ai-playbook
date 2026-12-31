@@ -43,7 +43,7 @@ export type TrustReading = { name: string; does: Grade | null; wants: Grade | nu
 export type PeopleReading = { taught: { before: number; after: number; gone: string[] }; notKnown: string[]; checks: number; first: (Score & { on: string }) | null; last: (Score & { on: string }) | null; direction: "unknown" | "better" | "worse" | "same" };
 export type Good = { ok: true; rules: string; work: string; per: string; madeUp: boolean; hours: HoursReading; money: MoneyReading; trust: TrustReading; people: PeopleReading; findings: Finding[]; first: Finding | null };
 export type Reading = Good | { ok: false; problems: Problem[] };
-export type Sentences = { headline: string; checking: string; money: string; trust: string; sample: string; people: string; first: string };
+export type Sentences = { headline: string; split: string; checking: string; money: string; trust: string; sample: string; people: string; first: string };
 export type Snapshot = { back: number; shown: number; checking: number; income: number; saved: number; does: Grade | null; right: number | null; of: number | null; people: Score | null; open: string[] };
 
 export const RULES_VERSION: string;

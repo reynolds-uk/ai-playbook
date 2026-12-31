@@ -82,6 +82,7 @@ test("the MCP server speaks the protocol over a pipe and says nothing it shouldn
   assert.equal(out[0].result.protocolVersion, "2025-06-18");
   assert.ok(out[1].result.tools.every((t) => t.annotations.readOnlyHint && t.inputSchema.type === "object"));
   assert.match(out[2].result.content[0].text, /Do this first: A serious mistake in the test/);
+  assert.match(out[2].result.content[0].text, /4 hours: somebody said so/);
   assert.equal(out[3].error.code, -32601);
   assert.equal(out[4].error.code, -32700);
 });

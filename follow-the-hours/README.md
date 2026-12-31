@@ -16,7 +16,7 @@ Never open a terminal? It's also a page at [ai.valuecreator.io/hours](https://ai
 ## See it work
 
 ```bash
-npx github:reynolds-uk/ai-playbook demo
+npx follow-the-hours demo
 ```
 
 A made-up accountancy firm, over six months. This is the middle of it:
@@ -45,13 +45,13 @@ By six months fewer hours have come back, and the firm can show where most of th
 ## Use it on your own work
 
 ```bash
-npx github:reynolds-uk/ai-playbook start     # about ten minutes of questions
-npx github:reynolds-uk/ai-playbook check     # read it again
-npx github:reynolds-uk/ai-playbook decide    # write down what you decided, and who
-npx github:reynolds-uk/ai-playbook page      # a page to share, in Markdown
+npx follow-the-hours start     # about ten minutes of questions
+npx follow-the-hours check     # read it again
+npx follow-the-hours decide    # write down what you decided, and who
+npx follow-the-hours page      # a page to share, in Markdown
 ```
 
-To keep it installed, `npm install --global github:reynolds-uk/ai-playbook`. Then the command is `hours`.
+To keep it installed, `npm install --global follow-the-hours`. Then the command is `hours`.
 
 The record is one JSON file in `ai-playbook/hours/`. It's yours: you can read it, edit it, and keep it in git next to the work. When you `decide`, the day's figures are kept with the decision, so the next review can say what moved.
 
@@ -66,7 +66,7 @@ For any other assistant that speaks MCP:
 ```json
 {
   "mcpServers": {
-    "follow-the-hours": { "command": "npx", "args": ["-y", "github:reynolds-uk/ai-playbook", "mcp"] }
+    "follow-the-hours": { "command": "npx", "args": ["-y", "follow-the-hours", "mcp"] }
   }
 }
 ```

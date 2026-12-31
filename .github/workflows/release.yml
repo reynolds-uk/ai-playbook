@@ -18,6 +18,8 @@ jobs:
           tag="v$v"
           if gh release view "$tag" >/dev/null 2>&1; then echo "Release $tag exists"; exit 0; fi
           short="v${v%.*}"
-          awk -v h="## ${short} " 'index($0,h)==1{f=1;next} /^## v/{if(f)exit} f' CHANGELOG.md > notes.md
+          section() { awk -v h="## $1 " 'index($0,h)==1{f=1;next} /^## v/{if(f)exit} f' CHANGELOG.md; }
+          section "$tag" > notes.md
+          [ -s notes.md ] || section "$short" > notes.md
           [ -s notes.md ] || echo "See CHANGELOG.md" > notes.md
           gh release create "$tag" --title "$tag" --notes-file notes.md

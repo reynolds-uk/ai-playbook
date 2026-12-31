@@ -110,7 +110,7 @@ export function call(name, args = {}, root = process.cwd()) {
     if (!record) throw new Refused("Give a record or a file.");
     const r = good(record);
     const s = sentences(r);
-    return { text: [s.headline, s.checking, s.money, s.trust, s.sample, s.people, "", `Do this first: ${s.first}`, ...(r.findings.length > 1 ? ["", "Then:", ...r.findings.slice(1).map((f) => `- ${f.title}. ${f.next}`)] : [])].filter((l, i, a) => l || a[i - 1]).join("\n"), data: r };
+    return { text: [s.headline, s.split, s.checking, s.money, s.trust, s.sample, s.people, "", `Do this first: ${s.first}`, ...(r.findings.length > 1 ? ["", "Then:", ...r.findings.slice(1).map((f) => `- ${f.title}. ${f.next}`)] : [])].filter((l, i, a) => l || a[i - 1]).join("\n"), data: r };
   }
   if (name === "what_changed") {
     const record = get(args.record, args.file, "current");
