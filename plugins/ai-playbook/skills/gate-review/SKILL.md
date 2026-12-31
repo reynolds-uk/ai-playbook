@@ -30,10 +30,13 @@ If `ai-playbook/register.md` has a page for this agent, read its grade, test set
    - Prepare to Act: approval without material changes over a set period, a clean test-set run, a supervisor's signature and a way to reverse its actions.
 5. Override analysis, for the gate out of Recommend: ask for the overridden cases and the reasons. If they cluster, the agent is wrong in a fixable way: fix it before promoting. If they're scattered, the people disagree with each other: that's the finding. If reasons weren't recorded, say that's a gap to close.
 6. Check the automatic triggers: drift against the test set, too many exceptions, a new market or team, any change to permissions or retrieval. Any one of them means back to Observe. A new model is different: it re-runs the test set, and the agent keeps its grade only if it passes.
-7. Give the verdict in one line: **earned**, **not yet** (with exactly what's missing), **assumed** (it holds a grade the evidence doesn't support) or **demote**. Ask who makes the decision; it's usually the agent's supervisor.
-8. Write `ai-playbook/gate-review-<agent>-<date>.md` with the criteria, the evidence, the verdict and who decided. Add a dated line to the agent's history in `ai-playbook/register.md` (if there's no page for it, add a short one with what you know). Record the verdict in `ai-playbook/decisions.md`.
+7. Ask how many of its mistakes were serious, meaning somebody was harmed, misled or out of pocket, or could have been. One is enough for **not yet**, however good the average is. If it's already at Prepare or Act, it's **demote** until the cause is found and the cases are run again. If nobody has looked, that's missing evidence.
+8. Check that one named person answers for it and one can stop it. A team doesn't count. Without both, nothing above Recommend can be earned.
+9. Give the verdict in one line: **earned**, **not yet** (with exactly what's missing), **assumed** (it holds a grade the evidence doesn't support) or **demote**. Ask who makes the decision; it's usually the agent's supervisor.
+10. Write `ai-playbook/gate-review-<agent>-<date>.md` with the criteria, the evidence, the verdict and who decided. Add a dated line to the agent's history in `ai-playbook/register.md` (if there's no page for it, add a short one with what you know). Record the verdict in `ai-playbook/decisions.md`.
 
 ## Rules
 
-- Never lower a threshold to make an agent pass.
+- Never lower a threshold to make an agent pass, and never round a score up to reach one.
+- Say how many cases are behind every percentage. 38 of 41 is 92.7%, and with so few cases the real rate could be as low as 82%.
 - Record the decision and the person who made it.

@@ -7,8 +7,10 @@ Score each task high or low on two things: what the output is worth, and how muc
 
 | | **Taught little** | **Taught a lot** |
 | --- | --- | --- |
-| **High value** | **Automate it.** Bank the gain the same quarter. | **A person decides.** Software drafts, a person decides. The disagreements are the lesson. |
+| **High value** | **Automate it.** Then follow the hours it gives back. | **A person decides.** Software drafts, a person decides. The disagreements are the lesson. |
 | **Low value** | **Delete it.** No software needed. | **Keep a share.** Automate the volume, keep a set share for people, and call it a training budget. |
+
+Before anything goes in **Delete it**, ask whether a law, a contract, a client or another team needs it. Dull work can still be required.
 
 ## Examples, to calibrate
 
@@ -22,6 +24,8 @@ Score each task high or low on two things: what the output is worth, and how muc
 
 - Work we keep for people because it teaches:
 - The share we keep, and where it sits in the plan:
+- Which judgement that share is meant to build, and who marks the work:
+- The date somebody will do a fresh case without the AI, and who'll mark it:
 - **Large business:** number of tasks in the right-hand column (this is what the intake decision is really about):
 
 For a worked example, [A junior's week](https://ai.valuecreator.io/read/a-juniors-week) sorts one first-year role through this grid, step by step.

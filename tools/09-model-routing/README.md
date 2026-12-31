@@ -11,9 +11,15 @@ Not every step deserves the most expensive model, and not every step can send it
 | | What it is | Choose it when |
 | --- | --- | --- |
 | **Rent** | The lab's own service over the internet | You need the best judgement available and the data can go |
-| **License** | The same models through your cloud provider, in the region you choose | Data has to stay in a region, under a contract you already have |
+| **License** | The same models through your cloud provider | Data has to stay in a region, and the version you've bought really does keep it there |
 | **Host** | An open-weight model on cloud machines you control | High volume, checkable work; or the model must not change until you say so |
-| **Run** | A model on hardware you own | Nothing may leave the building |
+| **Run** | A model on hardware you own | Nothing may leave the building, and you've blocked its way out |
+
+## Check where the work is really done
+
+Buying through your cloud provider doesn't settle where the work is done. Providers sell global, multi-region and single-region versions of the same model. A model in your own building can still call an outside tool or send its logs somewhere. And holding on to a model's file doesn't make it give the same answer twice.
+
+So for each step, write down four things: where the input is processed, where the output and the logs are kept, what it's allowed to call, and how you checked. For an audit, keep the original decision and the evidence behind it. Running it again next year gives you something to compare it with, and it won't replace the record.
 
 ## The Friday test
 

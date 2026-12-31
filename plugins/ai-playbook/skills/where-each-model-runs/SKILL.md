@@ -22,8 +22,8 @@ Say once, in your first reply (not in any file): task names are enough; don't pa
 ## The four ways to source a model
 
 - **Rent:** the lab's own service over the internet. Best models first; data leaves under the vendor's terms; versions change and retire on the vendor's timetable.
-- **License:** many of the same models through the cloud provider the business already uses, under its existing contract and in the region it chooses. Still on the lab's release cycle.
-- **Host:** an open-weight model (one whose model file is published to download and run) on cloud machines the business controls. Nothing leaves, and the business decides when the version changes. Pay for the machines, not per use.
+- **License:** many of the same models through the cloud provider the business already uses, under its existing contract. The same model is sold in global, multi-region and single-region versions, so the region has to be checked. Still on the lab's release cycle.
+- **Host:** an open-weight model (one whose model file is published to download and run) on cloud machines the business controls. The business decides when the version changes and what it may connect to. Whether anything leaves depends on the tools it calls and where its logs go. Pay for the machines, not per use.
 - **Run:** the same kind of model on hardware the business owns, sometimes with no outside connection at all.
 
 ## Steps
@@ -35,14 +35,14 @@ Say once, in your first reply (not in any file): task names are enough; don't pa
    - how costly a wrong answer is (low or high);
    - whether it can be checked automatically or by a quick look;
    - whether any data rule applies: a country, a customer's contract, a regulator, or "must not leave the building";
-   - whether it has to behave identically next year, for an auditor.
+   - whether it must not change until they say so, or will have to be explained to somebody, such as an auditor, next year.
    Propose answers for the whole list in one table where you can, marking the ones you're unsure of, and ask them to correct it.
 4. Place each step:
    - Costly if wrong, low volume: the best model available, rented or licensed.
    - Costly if wrong, high volume: the best model plus a person, and the test set matters most here.
    - Cheap if wrong, low volume: whatever passes. Don't over-think it.
    - Cheap if wrong, high volume: the cheapest that passes, often a small model hosted or run in-house.
-   Then apply the data rules, which come before cost every time: a residency rule means licensed in the right region, or hosted; "must not leave the building" means run on your own hardware; "identical next year" means hosted, so the business decides when the version changes.
+   Then apply the data rules, which come before cost every time: a residency rule means licensed, once they've checked which region it runs in, or hosted; "must not leave the building" means run on your own hardware, with outside connections blocked and tested; "must not change until we say so" means hosted, so the business decides when the version changes; "explain it next year" means keeping the decision, the evidence, the version and the cases, wherever it runs. For each step with a data rule, add four things to the page: where the input is processed, where the output and logs are kept, what it may call, and how they checked. Write "unknown, find out" where they haven't.
 5. Run the Friday test on each step: could they change the model behind it by Friday, and know by Friday whether the new one is as good? Ask where the instructions, the knowledge and the test set for that step live. If any of them sits inside a vendor's product, or there is no test set, the answer is no: write down what has to move out first.
 6. Ask who decides the routing for this workflow, and who in finance holds the cost per outcome. Then ask them to confirm each step's choice.
 7. Write `ai-playbook/where-each-model-runs-<workflow>.md` with a table (step, volume, cost of being wrong, checkable, data rule, where it runs, model, Friday test, what has to move), then the decisions and the open questions. Record each decision in `ai-playbook/decisions.md`. If a register page exists for an agent in this workflow, offer to add the model and where it runs to its "Model per step" field.

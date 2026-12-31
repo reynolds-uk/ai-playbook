@@ -22,13 +22,17 @@
 
 **How you decide to scale: gap.** A pilot that looks good gets rolled out, with no criteria set in advance and nothing written down that would make you stop. Tool: stages and gates.
 
-## The autonomy map: Assuming
+## How AI is trusted here
 
-The AP-invoice agent posts supplier invoices under £2,000 with no one checking. But there is no test set of your own and no named person accountable for it, so its autonomy rests on trust, not evidence.
+- **What it does.** AI acts on its own on some work: the AP-invoice agent posts supplier invoices under £2,000 with no one checking.
+- **How it's checked.** You take the vendor's word that it's right. There's no test set of your own.
+- **Who answers for it.** Nobody is named. IT looks after it.
+
+AI is doing more than you can vouch for. Both the testing and the name are missing.
 
 ## Where to start
 
-Build a test set for the AP-invoice agent: thirty to fifty real invoices, with the right outcome marked by your best people in finance. Then put one name against every AI tool, starting with that agent. That person should be able to pull the agent back if its results slip. Until both are done, hold the agent's autonomy where it is and give it no more. Once that's in place, the next job for an expertise business is the curriculum exercise: decide which work you keep for people because it teaches.
+Put one person's name against the AP-invoice agent this week. That person should be able to stop it. Until there's a name, it goes back to drafting, with somebody approving each invoice. Then do the same for every other AI tool, and have your best people in finance mark thirty to fifty real invoices as its first test set.
 
 ## Three questions for the team
 
@@ -36,13 +40,13 @@ Build a test set for the AP-invoice agent: thirty to fifty real invoices, with t
 2. For each thing AI does in our name, who is the one person accountable?
 3. Which piece of work, if it took half the time, would our customers actually notice, and what happens five minutes before and after it?
 
-## A sentence for the board
+## For the board
 
-"On the autonomy map, we're in Assuming. We have no strong ground yet; our biggest gap is what good looks like. This is where I think we are; tell me if you disagree."
+"AI acts on its own on some work. We take the vendor's word that it's right, and nobody is named for it. We have no strong ground yet. Our first job is naming who answers for each tool. This is where I think we are; tell me if you disagree."
 
 ## Next, in Claude
 
-Run `/ai-playbook:test-set` for the AP-invoice agent, then `/ai-playbook:agent-register`.
+Run `/ai-playbook:agent-register`, then `/ai-playbook:test-set` for the AP-invoice agent.
 
 Tools referred to above: github.com/reynolds-uk/ai-playbook
 

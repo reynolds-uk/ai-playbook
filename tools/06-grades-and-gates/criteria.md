@@ -13,6 +13,16 @@ Every agent starts at Observe, whatever the vendor says it can do. Fill in your 
 | Prepare | Completes the work. A person approves without material changes | Sustained approval without changes, and a clean test-set run | ___ % without changes for ___ weeks · test set ___ % |
 | Act | Acts alone, with a supervisor's signature and a way to reverse it | Kept only while the evidence holds. Re-confirmed on every test-set run | |
 
+## What a good average can't make up for
+
+None of these moves up, whatever the score:
+
+- Nobody is named as answering for it, or nobody is named who can stop it.
+- One of its mistakes was serious: somebody was harmed, misled or out of pocket, or could have been.
+- The standard was written after the test.
+
+Write the number of cases beside every percentage. 38 of 41 is 92.7%, and with so few cases the real rate could be as low as 82%. [How that's worked out](../../follow-the-hours/RULES.md).
+
 ## Automatic demotion, back to Observe
 
 - Drift against the test set past ___ %

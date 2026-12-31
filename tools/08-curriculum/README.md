@@ -4,7 +4,9 @@
 
 ## In plain terms
 
-The junior work AI takes first is often how people learned the job. Sort it by two things: what the output is worth, and what doing it taught. Automate what taught nothing. Where the work was how people learned, keep a person deciding, or keep a share of it for people and call it a training budget. Otherwise the saving arrives this year and the missing experienced people arrive in five.
+The junior work AI takes first is often how people learned the job. Sort it by two things: what the output is worth, and what doing it taught. Automate what taught nothing. Where the work was how people learned, keep a person deciding, or keep a share of it for people and call it a training budget. Otherwise the saving arrives this year, and the shortage of experienced people arrives a few years later.
+
+It's possible that people learn faster with AI, and that you'll need fewer juniors to end up with the same number of experienced people. The way to tell is to check what they can do without it, more than once. [Follow the hours](../../follow-the-hours/) keeps that record.
 
 ## What to ask for
 

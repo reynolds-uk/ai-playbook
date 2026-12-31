@@ -16,6 +16,10 @@ The reasoning is in [If the AI becomes the business, what is the business?](http
 
 - **Forvis Mazars**, writing for financial services, say released capacity stays an estimate until it changes a hiring plan, contractor spend, throughput or the expense ratio. [Read it](https://www.forvismazars.com/uk/en/insights/financial-services-insights/the-economics-of-intelligence), November 2026.
 
+## Then follow the hours
+
+The two columns tell you what was banked. They don't tell you what happened to the rest. [Follow the hours](../../follow-the-hours/) takes one piece of work and asks where every hour went, what the money was, and what checking the AI cost.
+
 ## Files
 
 - [`claimed-banked.csv`](claimed-banked.csv): the ledger, with example rows to delete.

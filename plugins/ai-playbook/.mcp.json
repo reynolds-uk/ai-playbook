@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "follow-the-hours": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/follow-the-hours/cli.mjs", "mcp"]
+    }
+  }
+}

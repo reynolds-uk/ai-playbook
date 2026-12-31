@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.0 · December 2026
+
+- **Follow the hours: software, for the first time.** AI gave you some hours back. What did you do with them? You keep one record for one piece of work, and fixed rules say where the hours went, what reached the accounts, whether the AI has earned what it does, whether people can still do the work, and the one thing to do first. Try it with `npx github:reynolds-uk/ai-playbook demo`. It runs in a terminal, [on the site](https://ai.valuecreator.io/hours), in the Claude plugin and through any assistant that speaks MCP, all from [the same file of rules](follow-the-hours/rules.mjs).
+- **The leader check no longer tells anyone their AI has "earned" its autonomy.** It averaged two answers, so having a named owner could hide weak testing. It now gives three separate facts: how much AI does alone, how it's checked and who answers for it. If software is doing work with nobody's name on it, that's the first job.
+- **It doesn't invent a gap either.** If nothing stands out, it says so, and sends you to prove it on one tool.
+- **The self-check has no pass mark.** Five statements come first, whatever the rest looks like. "Well ahead" and "normal" are gone, because I had no figures behind them.
+- **One serious mistake stops a promotion,** however good the average. Every percentage now comes with the number of cases, and what a small number of cases can and can't show.
+- **Where a model runs has to be checked.** Buying through a cloud provider doesn't settle where the work is done, and owning a model doesn't make it give the same answer twice. Tool 9 has a table for writing down what you checked.
+- **Tool 8 says plainly that there are two possibilities.** People might learn less because AI took the work, or learn faster because of it. Check what they can do without it, and you'll know which.
+- **Small corrections.** The register example said 94% on 41 cases, which no whole number of cases gives. One line in the two columns example didn't say what had been banked. The marketplace listing showed an old version number.
+- **Tests run on every change** to this repository, and cover the rules, the software, the links and the version numbers.
+
 ## v2.2 · December 2026
 
 - **The register skill asks where each model runs**, and uses the words "assumed autonomy" when an agent acts without a test set.
