@@ -15,7 +15,7 @@ const c = (code, s) => (colour ? `\u001b[${code}m${s}\u001b[0m` : s);
 const say = (s = "") => process.stdout.write(`${s}\n`);
 const width = Math.min(88, Math.max(60, process.stdout.columns || 84));
 // Somebody trying this through npx has no "hours" command, so tell them the one that will work.
-const ME = process.env.npm_command === "exec" ? "npx github:reynolds-uk/ai-playbook" : "hours";
+const ME = process.env.npm_command === "exec" ? "npx follow-the-hours" : "hours";
 const today = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

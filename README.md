@@ -12,7 +12,7 @@ Most businesses can't say. This is a free, open playbook for the people who have
 ## See it work
 
 ```bash
-npx github:reynolds-uk/ai-playbook demo
+npx follow-the-hours demo
 ```
 
 That's the firm in the picture, worked out in front of you by fixed rules. It needs [Node](https://nodejs.org) 20 or later, and no account, no AI key and no setup. Nothing leaves your computer.
@@ -33,8 +33,8 @@ You keep one record for one piece of work. It answers four questions, then gives
 A strong answer to one never makes up for a weak answer to another. If software is acting with nobody's name on it, that comes first, however good the savings look.
 
 ```bash
-npx github:reynolds-uk/ai-playbook start    # ten minutes of questions about your own work
-npx github:reynolds-uk/ai-playbook decide   # ninety days on: what moved, and what you decided
+npx follow-the-hours start    # ten minutes of questions about your own work
+npx follow-the-hours decide   # ninety days on: what moved, and what you decided
 ```
 
 The website, the command line, the Claude plugin and the [MCP server](follow-the-hours/#with-an-ai-assistant) all run [the same file of rules](follow-the-hours/rules.mjs), so the same record gets the same answer. An assistant can ask the questions. The rules decide the result. [How it works](follow-the-hours/) and [every rule, with the reason](follow-the-hours/RULES.md).

@@ -1,8 +1,14 @@
 # Changelog
 
+## v3.0.1 · December 2026
+
+- **The demo command works on new versions of npm.** npm 12 stopped installing straight from GitHub, so the command in v3.0.0 failed for anyone who had it. Follow the hours is on npm now: `npx follow-the-hours demo`.
+- **It says which hours are only hearsay.** The page showed them, but the answer given to an AI assistant left them out. The test set found it.
+- **Where each model runs is stricter about prices.** Asked for the cheapest vendor, it put a price in the file in one run of three. The rule against that now comes first, and it always writes down the decision.
+
 ## v3.0 · December 2026
 
-- **Follow the hours: software, for the first time.** AI gave you some hours back. What did you do with them? You keep one record for one piece of work, and fixed rules say where the hours went, what reached the accounts, whether the AI has earned what it does, whether people can still do the work, and the one thing to do first. Try it with `npx github:reynolds-uk/ai-playbook demo`. It runs in a terminal, [on the site](https://ai.valuecreator.io/hours), in the Claude plugin and through any assistant that speaks MCP, all from [the same file of rules](follow-the-hours/rules.mjs).
+- **Follow the hours: software, for the first time.** AI gave you some hours back. What did you do with them? You keep one record for one piece of work, and fixed rules say where the hours went, what reached the accounts, whether the AI has earned what it does, whether people can still do the work, and the one thing to do first. Try it with `npx follow-the-hours demo`. It runs in a terminal, [on the site](https://ai.valuecreator.io/hours), in the Claude plugin and through any assistant that speaks MCP, all from [the same file of rules](follow-the-hours/rules.mjs).
 - **The leader check no longer tells anyone their AI has "earned" its autonomy.** It averaged two answers, so having a named owner could hide weak testing. It now gives three separate facts: how much AI does alone, how it's checked and who answers for it. If software is doing work with nobody's name on it, that's the first job.
 - **It doesn't invent a gap either.** If nothing stands out, it says so, and sends you to prove it on one tool.
 - **The self-check has no pass mark.** Five statements come first, whatever the rest looks like. "Well ahead" and "normal" are gone, because I had no figures behind them.

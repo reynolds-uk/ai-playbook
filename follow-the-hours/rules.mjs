@@ -4,7 +4,7 @@
 // The website, the command line, the MCP server and the Claude plugin all run this same file, so the same
 // record gets the same answer everywhere. Every rule here is described in RULES.md and tested in test/.
 
-export const RULES_VERSION = "1.0.0";
+export const RULES_VERSION = "1.0.1";
 export const RECORD_VERSION = 1;
 
 export const GRADES = ["observe", "recommend", "prepare", "act"];
@@ -440,6 +440,8 @@ const VERDICT = {
   holds: (t) => `${t.name} ${GRADE_TEXT[t.does]}, and the evidence on record supports it. Keep testing.`,
 };
 
+const SPLIT = { sold: "customers paid for", cost: "spending that stopped", customers: "better or faster for customers", learning: "people learning", other: "something else" };
+
 /** The reading as a few plain sentences. Used by every way in, so the words match as well as the numbers. */
 export function sentences(r) {
   if (!r.ok) return null;
@@ -448,6 +450,8 @@ export function sentences(r) {
   const cash = (n) => `${m.currency}${n.toLocaleString("en-GB")}`;
   const out = {};
   out.headline = h.back > 0 ? `${hours(h.back)}${per} came back. You can show where ${h.shown === 0 ? "none of them" : h.shown >= h.back ? "all of them" : round(h.shown)} went.` : h.back < 0 ? `This work takes ${hours(-h.back)}${per} more than it did.` : r.hours.before === 0 ? "No hours have been written down yet." : "No hours have come back.";
+  // Where they went, in words, for anyone who can't see the squares. What somebody said is always kept apart from what's shown.
+  out.split = h.back > 0 ? [...Object.keys(SPLIT).filter((k) => h.byKind[k].shown > 0).map((k) => `${hours(h.byKind[k].shown)}: ${SPLIT[k]}.`), h.said > 0 ? `${hours(h.said)}: somebody said so, and nobody has measured it, so it isn't counted as shown.` : "", h.unknown > 0 ? `${hours(h.unknown)}: nobody can say.` : ""].filter(Boolean).join(" ") : "";
   out.checking = h.checking > 0 ? `It now takes ${hours(h.checking)} to check the AI's work, so the business is ${h.net > 0 ? `${hours(h.net)} up` : h.net < 0 ? `${hours(-h.net)} down` : "no better off"}.` : "Nobody has written down how long it takes to check the AI's work.";
   const banked = [m.income > 0 ? `${cash(m.income)} of new income` : "", m.saved > 0 ? `${cash(m.saved)} of spending that stopped` : ""].filter(Boolean);
   out.money = banked.length ? `In the accounts, each ${m.per}: ${banked.join(", and ")}.${m.aiCost !== null ? ` The AI costs ${cash(m.aiCost)}.` : " Nobody has written down what the AI costs."}` : "Nothing has reached the accounts yet.";

@@ -101,6 +101,11 @@ test("every hour is either shown, said or unknown", () => {
   }
 });
 
+test("the words say how many hours are only hearsay", () => {
+  assert.equal(sentences(read(load("2-ninety-days"))).split, "6 hours: customers paid for. 3 hours: people learning. 4 hours: somebody said so, and nobody has measured it, so it isn't counted as shown. 13 hours: nobody can say.");
+  assert.doesNotMatch(sentences(read(load("3-six-months"))).split, /somebody said/);
+});
+
 test("an hour with no words beside it isn't shown, whatever the proof says", () => {
   const r = base();
   r.went = [{ to: "sold", hours: 10, proof: "accounts" }];

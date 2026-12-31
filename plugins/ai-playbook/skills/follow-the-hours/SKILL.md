@@ -28,12 +28,12 @@ This matters more than finishing. If they don't know a figure, a name or a date,
 3. For each place the hours went, ask how they know. "Finance can point to it" is `accounts`, "we measured it" is `measured`, and anything else is `said`. If they aren't sure which, it's `said`.
 4. A team or a department isn't an owner. Ask once for a person. If there isn't one, leave it blank.
 5. Write the record to `ai-playbook/hours/<work>.json`, then call `check_hours` with that file. If it says something needs putting right, fix the record's form, never the facts.
-6. Give them the headline and the one thing to do first, in the tool's own words. Then list the rest.
+6. Give them the headline, how the hours split, and the one thing to do first, in the tool's own words. Always say which hours somebody only told them about: those aren't counted as shown. Then list the rest.
 7. Ask what they've decided: let it do more, leave it, move it back or stop. Say what's missing if they want more than the evidence supports, then record what they decide. Add it to `reviews` in the record with the date, the person, the reason and, under `at`, these figures from the reading: `back`, `shown`, `checking`, `income`, `saved`, `does`, `right`, `of`, `people` (the latest check without the AI, or null) and `open` (the ids of the findings). Add the line to `ai-playbook/decisions.md`.
 8. Agree a date to look again, ninety days on unless they say otherwise, and put it in `nextReview`.
 9. Write `ai-playbook/hours/<work>.md`: the headline, where the hours went as a table, the four sentences, the one thing to do first, the rest, and what was decided.
 
-If `check_hours` isn't available, say so. Write the record, and tell them `npx github:reynolds-uk/ai-playbook check <file>` will read it. Don't guess at the reading.
+If `check_hours` isn't available, say so. Write the record, and tell them `npx follow-the-hours check <file>` will read it. Don't guess at the reading.
 
 ## Rules
 

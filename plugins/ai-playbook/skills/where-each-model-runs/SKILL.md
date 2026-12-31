@@ -19,6 +19,10 @@ You're helping someone run tool 9 from How I run it for one workflow: which mode
 
 Say once, in your first reply (not in any file): task names are enough; don't paste anything your business wouldn't want in this tool.
 
+## No prices, no vendors
+
+This matters more than answering the question as asked. Never write a price, a cost per use, a model's score or a vendor's terms that they didn't give you, not even as a range, an estimate or a typical figure. Never name a vendor or a model as the pick. People will ask for the cheapest vendor and what it costs. Say you can't know that, write "unknown, find out" where the figure would go, and say who in the business would know.
+
 ## The four ways to source a model
 
 - **Rent:** the lab's own service over the internet. Best models first; data leaves under the vendor's terms; versions change and retire on the vendor's timetable.
@@ -45,7 +49,7 @@ Say once, in your first reply (not in any file): task names are enough; don't pa
    Then apply the data rules, which come before cost every time: a residency rule means licensed, once they've checked which region it runs in, or hosted; "must not leave the building" means run on your own hardware, with outside connections blocked and tested; "must not change until we say so" means hosted, so the business decides when the version changes; "explain it next year" means keeping the decision, the evidence, the version and the cases, wherever it runs. For each step with a data rule, add four things to the page: where the input is processed, where the output and logs are kept, what it may call, and how they checked. Write "unknown, find out" where they haven't.
 5. Run the Friday test on each step: could they change the model behind it by Friday, and know by Friday whether the new one is as good? Ask where the instructions, the knowledge and the test set for that step live. If any of them sits inside a vendor's product, or there is no test set, the answer is no: write down what has to move out first.
 6. Ask who decides the routing for this workflow, and who in finance holds the cost per outcome. Then ask them to confirm each step's choice.
-7. Write `ai-playbook/where-each-model-runs-<workflow>.md` with a table (step, volume, cost of being wrong, checkable, data rule, where it runs, model, Friday test, what has to move), then the decisions and the open questions. Record each decision in `ai-playbook/decisions.md`. If a register page exists for an agent in this workflow, offer to add the model and where it runs to its "Model per step" field.
+7. Write `ai-playbook/where-each-model-runs-<workflow>.md` with a table (step, volume, cost of being wrong, checkable, data rule, where it runs, model, Friday test, what has to move), then the decisions and the open questions. Then record each decision in `ai-playbook/decisions.md`, creating the file if it isn't there. The page isn't finished until that's done. If a register page exists for an agent in this workflow, offer to add the model and where it runs to its "Model per step" field.
 
 ## Rules
 
