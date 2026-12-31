@@ -21,7 +21,9 @@ Answer each with the line that's closest to true. "I don't know" is a fair answe
 ## Reading your answers
 
 - Apart from question 5, anything scored 0 or 1 is a gap. The tool to start with is in the table below.
-- Question 5 isn't a score. Put it next to questions 4 and 6. If AI does a lot without a person checking (2 or 3) and your answers to 4 and 6 are low, autonomy has been assumed rather than earned. That's the one to fix first.
+- If nothing is a gap, don't go looking for one. Pick one tool, and ask the person who answers for it to show you the last five cases it got wrong and what changed because of them.
+- Question 5 isn't a score. Put it next to questions 4 and 6, and keep the three apart. If AI does a lot without a person checking (2 or 3) and either of the others is 0, 1 or "I don't know", AI is doing more than you can vouch for. Fix that first, and start with the name: a strong answer to one doesn't make up for a weak answer to the other.
+- Answers about a whole business can't tell you that any one tool is ready to do more. The tool you've tested best and the one acting alone may be two different tools. Use [the grades and the gates](tools/06-grades-and-gates/) for that, one tool at a time.
 
 | Question | If it's a gap, start with |
 | --- | --- |

@@ -1,0 +1,21 @@
+{
+  "name": "follow-the-hours",
+  "version": "1.0.0",
+  "description": "AI gave you some hours back. What did you do with them? One record per piece of work, read by fixed rules: where the hours went, what reached the accounts, whether the AI has earned its freedom, and whether people can still do the job.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "David Reynolds (https://ai.valuecreator.io)",
+  "homepage": "https://ai.valuecreator.io/hours",
+  "repository": { "type": "git", "url": "git+https://github.com/reynolds-uk/ai-playbook.git" },
+  "bugs": "https://github.com/reynolds-uk/ai-playbook/issues",
+  "bin": { "follow-the-hours": "follow-the-hours/cli.mjs", "hours": "follow-the-hours/cli.mjs" },
+  "exports": {
+    ".": { "types": "./follow-the-hours/rules.d.mts", "default": "./follow-the-hours/rules.mjs" },
+    "./record.schema.json": "./follow-the-hours/record.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["follow-the-hours/*.mjs", "follow-the-hours/*.mts", "follow-the-hours/*.json", "follow-the-hours/*.md", "follow-the-hours/LICENSE", "follow-the-hours/examples"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test follow-the-hours/test/*.test.mjs", "demo": "node follow-the-hours/cli.mjs demo", "sync": "node scripts/sync.mjs", "eval": "cd plugins/ai-playbook && claude plugin eval . --allow-tools Write Edit mcp__plugin_ai-playbook_follow-the-hours__how_to_ask mcp__plugin_ai-playbook_follow-the-hours__check_hours mcp__plugin_ai-playbook_follow-the-hours__what_changed mcp__plugin_ai-playbook_follow-the-hours__list_records --mocks off --scaffold" },
+  "keywords": ["ai", "ai-roi", "ai-governance", "decision-record", "mcp", "human-in-the-loop"]
+}

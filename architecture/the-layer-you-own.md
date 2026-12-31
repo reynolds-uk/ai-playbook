@@ -22,10 +22,11 @@ Underneath: your systems of record stay where they are, connected rather than re
 | If the step | Lean towards |
 | --- | --- |
 | needs the best judgement available, and runs a few times a day | Rent or license the best model |
-| uses data that mustn't leave a country or a customer's control | License in the right region, or host |
+| uses data that mustn't leave a country or a customer's control | License, once you've checked which region it runs in, or host |
 | runs thousands of times a day and can be checked | Host a small model, or the cheapest that passes |
 | must work with nothing leaving the building | Run it on your own hardware |
-| has to behave identically for an auditor next year | Host, so you decide when the version changes |
+| has to be explained to an auditor next year | Any of them, if you keep the decision, the evidence, the version and the cases |
+| must not change until you say so | Host, so you decide when the version changes |
 
 [Tool 9](../tools/09-model-routing/) has the routing sheet.
 

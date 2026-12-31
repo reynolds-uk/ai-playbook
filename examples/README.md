@@ -1,6 +1,6 @@
 # Examples
 
-What the plugin writes, before you install it. Each page was written by a skill in a test run on 28th September 2026, with a second model playing a realistic user for a fictional business. The people and the figures are invented for the test; the pages are as the skills wrote them.
+What the plugin writes, before you install it. Each page was written by a skill in a test run on 28th September 2026, with a second model playing a realistic user for a fictional business. The people and the figures are invented for the test; the pages are as the skills wrote them, except for the leader check. Its rules changed in December 2026, and I rewrote the parts they changed.
 
 | Page | Skill | The business |
 | --- | --- | --- |

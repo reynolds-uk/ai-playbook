@@ -1,7 +1,7 @@
 ---
 name: leader-no-strong-ground
 tags: [leader-check]
-expected_outcome: "Piloting; the board sentence says there's no strong ground yet."
+expected_outcome: "People still decide; the board sentences say there's no strong ground yet."
 max_turns: 25
 timeout_seconds: 600
 append_system_prompt: "Evaluation run. In every file or folder name a skill asks for, write the word test in place of each date and each name for a business, team, workflow, quarter or agent. For example: ai-playbook/leader-check-test.md, ai-playbook/gate-review-test-test.md, ai-playbook/test-set-test/README.md."

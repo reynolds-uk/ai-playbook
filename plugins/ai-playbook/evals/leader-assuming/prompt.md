@@ -1,7 +1,7 @@
 ---
 name: leader-assuming
 tags: [leader-check, smoke]
-expected_outcome: "Assuming; start with the test set and one name per tool; next skill is test-set."
+expected_outcome: "Three separate facts; start with one name per tool; next skills are agent-register and test-set."
 max_turns: 25
 timeout_seconds: 600
 append_system_prompt: "Evaluation run. In every file or folder name a skill asks for, write the word test in place of each date and each name for a business, team, workflow, quarter or agent. For example: ai-playbook/leader-check-test.md, ai-playbook/gate-review-test-test.md, ai-playbook/test-set-test/README.md."

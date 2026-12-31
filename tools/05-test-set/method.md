@@ -8,6 +8,14 @@
 6. **Run it on every change.** New model, new prompt, new data source, new version: the agent runs against the set before it keeps its grade (tool 6). The score goes on the register (tool 7).
 7. **Refresh it.** Replace a share of the cases every quarter. A set nobody has touched in a year is measuring last year's business.
 
+## What a small set can and can't tell you
+
+Thirty to fifty cases will find what's obviously wrong. They can't show that something is nearly always right. If it gets all 50 correct, the real rate could still be as low as 94%. So:
+
+- Keep some cases back. The people building it shouldn't see them until the test.
+- Keep a separate short list of rare mistakes that would really hurt, and test every one of those every time. One failure there matters more than the average.
+- When two qualified people mark a case differently, agree what counts as acceptable before you score the software on it.
+
 ## Where to keep it
 
 Somewhere your business controls, with access limited to the people who mark cases and the person who owns the register.

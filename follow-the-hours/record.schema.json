@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/reynolds-uk/ai-playbook/main/follow-the-hours/record.schema.json",
+  "title": "Follow the hours, record version 1",
+  "description": "One piece of work, what AI changed about it, and what was done with the hours. Leave out anything you don't know: the rules will say what's missing.",
+  "type": "object",
+  "required": ["followTheHours", "work"],
+  "properties": {
+    "followTheHours": { "const": 1, "description": "The version of this record." },
+    "madeUp": { "type": "boolean", "description": "True for an example." },
+    "work": { "type": "string", "minLength": 1, "description": "The piece of work, for example Contract renewals." },
+    "per": { "type": "string", "description": "What the hours are for: a week, a month, a case." },
+    "owner": { "type": "string", "description": "The one person who answers for it. A team doesn't count." },
+    "opened": { "$ref": "#/$defs/date" },
+    "nextReview": { "$ref": "#/$defs/date" },
+    "currency": { "type": "string", "description": "The sign to show. £ if left out." },
+    "moneyPer": { "type": "string", "description": "What the money is for. A quarter if left out." },
+    "aiCost": { "type": ["number", "null"], "minimum": 0, "description": "What the AI costs, for the same period as the money." },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "before", "after"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "before": { "type": "number", "minimum": 0, "description": "Hours before AI." },
+          "after": { "type": "number", "minimum": 0, "description": "Hours now." },
+          "taught": { "enum": ["lot", "little", "unknown"], "description": "How much doing it taught people the job." },
+          "how": { "enum": ["automate", "assist", "delete", "keep"] },
+          "required": { "type": "boolean", "description": "A law, a contract or a client requires it." }
+        }
+      }
+    },
+    "checking": {
+      "type": "array",
+      "description": "Time people now spend checking what the AI did.",
+      "items": { "type": "object", "required": ["hours"], "properties": { "who": { "type": "string" }, "hours": { "type": "number", "minimum": 0 } } }
+    },
+    "went": {
+      "type": "array",
+      "description": "Where the hours went. Only what somebody knows.",
+      "items": {
+        "type": "object",
+        "required": ["to", "hours", "proof"],
+        "properties": {
+          "to": { "enum": ["sold", "cost", "customers", "learning", "other"] },
+          "what": { "type": "string", "description": "Without this, the hours don't count as shown." },
+          "hours": { "type": "number", "minimum": 0 },
+          "proof": { "enum": ["accounts", "measured", "said"] },
+          "money": { "type": ["number", "null"], "minimum": 0, "description": "Only for sold and cost." },
+          "confirmedBy": { "type": "string", "description": "The person in finance who can point to it." }
+        }
+      }
+    },
+    "ai": {
+      "type": ["object", "null"],
+      "properties": {
+        "name": { "type": "string" },
+        "does": { "$ref": "#/$defs/grade" },
+        "wants": { "$ref": "#/$defs/grade" },
+        "stoppedBy": { "type": "string", "description": "The person who can switch it off." },
+        "standard": {
+          "type": ["object", "null"],
+          "required": ["right", "cases"],
+          "properties": {
+            "right": { "type": "number", "exclusiveMinimum": 0, "maximum": 100, "description": "Per cent that has to be right." },
+            "cases": { "type": "integer", "minimum": 1, "description": "Over at least this many cases." },
+            "writtenOn": { "$ref": "#/$defs/date" }
+          }
+        },
+        "test": {
+          "type": ["object", "null"],
+          "required": ["right", "of"],
+          "properties": {
+            "right": { "type": "integer", "minimum": 0 },
+            "of": { "type": "integer", "minimum": 1 },
+            "serious": { "type": ["integer", "null"], "minimum": 0, "description": "How many of the mistakes were serious." },
+            "on": { "$ref": "#/$defs/date" }
+          }
+        },
+        "changedOn": { "$ref": "#/$defs/date", "description": "When the model, the prompt or what it may touch last changed." }
+      }
+    },
+    "learning": {
+      "type": "array",
+      "description": "What people could do on fresh cases without the AI.",
+      "items": {
+        "type": "object",
+        "required": ["on", "right", "of"],
+        "properties": { "on": { "$ref": "#/$defs/date" }, "right": { "type": "integer", "minimum": 0 }, "of": { "type": "integer", "minimum": 1 }, "withoutAI": { "type": "boolean", "description": "Only checks done without the AI count." } }
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["on", "by", "decision"],
+        "properties": { "on": { "$ref": "#/$defs/date" }, "by": { "type": "string" }, "decision": { "enum": ["more", "same", "less", "stop"] }, "why": { "type": "string" }, "at": { "type": "object", "description": "The figures on the day, so the next review can be compared." } }
+      }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "grade": { "enum": ["observe", "recommend", "prepare", "act", null], "description": "observe: works beside a person, output held back. recommend: drafts, a person decides. prepare: does it, a person approves. act: nobody checks first." }
+  }
+}

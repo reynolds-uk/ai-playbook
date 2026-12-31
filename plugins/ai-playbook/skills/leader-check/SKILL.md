@@ -1,6 +1,6 @@
 ---
 name: leader-check
-description: "Five-minute leader check on how AI is going in a business: nine plain questions, then one page with where the business stands, where it sits on the autonomy map, one place to start, three questions for the team and a sentence for the board. Use when a leader or leadership team wants an honest read on their AI programme, a board-ready view of where they are with AI, or doesn't know where to start."
+description: "Five-minute leader check on how AI is going in a business: nine plain questions, then one page with where the business stands, how AI is trusted there, one place to start, three questions for the team and a few sentences for the board. Use when a leader or leadership team wants an honest read on their AI programme, a board-ready view of where they are with AI, or doesn't know where to start."
 ---
 
 # The leader check
@@ -48,12 +48,28 @@ Only once all nine are answered.
 
 **Eight areas.** Question 1 is where you point it, 2 what it earns, 3 what reaches the accounts, 4 what good looks like, 6 who's on the hook, 7 where judgement comes from, 8 what you own, 9 how you decide to scale. For each: 3 is strong, 2 is getting there, 0 or 1 is a gap, and "I don't know" is worth finding out. Question 5 isn't an area.
 
-**The autonomy map.** Autonomy is high if question 5 is 2 or 3. Evidence is high if the average of questions 4 and 6 is above 1.5 (count "I don't know" as 0). Low autonomy and low evidence is Piloting. High autonomy and low evidence is Assuming. Low autonomy and high evidence is Earning. High on both is Earned.
+**Three facts, kept apart.** Questions 4, 5 and 6 describe how AI is trusted across the business. Report them side by side and never average them: good testing doesn't make up for having nobody's name on it. Use these words:
+
+| | A | B | C | D | I don't know |
+| --- | --- | --- | --- | --- | --- |
+| Question 5 | AI only helps people do their work | AI drafts, and people decide | AI completes routine work, and a person approves it | AI acts on its own on some work | We don't know how much AI does on its own |
+| Question 4 | We take the vendor's word that it's right | We rely on spot checks | We test some of it on our own cases | We test every change on our own cases | We don't know how it's checked |
+| Question 6 | nobody is named for it | it's informal who answers for it | one named person answers for each tool | one named person can pull each tool back | we don't know who answers for it |
+
+Then one reading:
+- Question 5 is C or D, and question 4 or question 6 is A, B or unknown: **AI is doing more than you can vouch for.** Say which of the two is missing.
+- Question 5 is C or D, and both the others are C or D: **What you've described hangs together.** Say that answers about a whole business can't show that any one tool is ready, so check them one at a time.
+- Question 5 is A or B: **People still decide.** Say what's in place, and what would need to be before AI does more.
+- Question 5 is unknown: **Find out how much it does on its own.** That comes before the rest.
+
+Never tell a business its AI has earned its autonomy. That's a decision about one tool, on evidence, made by a named person. `/ai-playbook:gate-review` is for that.
 
 **One place to start.** Give exactly one, in this order of priority:
-- If they're in Assuming: build a test set, thirty to fifty real cases marked by their best people, and put one name against every AI tool. Hold AI's autonomy where it is until then.
-- If the value comes from people's expertise and question 7 is a gap: decide which work is kept for people because it teaches, using the curriculum exercise.
-- Otherwise: the weakest area. If several are equally weak, take the earliest question.
+1. Question 5 is C or D and question 6 is A, B or unknown: who's on the hook. Put one name against every AI tool this week. Anything without a name goes back to drafting.
+2. Question 5 is C or D and question 4 is A, B or unknown: what good looks like. Build a test set, thirty to fifty real cases marked by their best people. Hold AI where it is until then.
+3. The value comes from people's expertise and question 7 is a gap or unknown: where judgement comes from. Decide which work is kept for people because it teaches, using the curriculum exercise.
+4. Any area is a gap or worth finding out: the weakest. If several are equally weak, take the earliest question.
+5. Nothing is a gap: don't invent one. Start with proof: pick one tool, and ask the person who answers for it to show the last five cases it got wrong and what changed because of them.
 
 **Three questions for the team.** The starting area's question first, then the two next weakest:
 - Where you point it: Which piece of work, if it took half the time, would our customers actually notice, and what happens five minutes before and after it?
@@ -65,18 +81,23 @@ Only once all nine are answered.
 - What you own: If a competitor bought our AI tools tomorrow, what would they still not have?
 - How you decide to scale: What would make us stop this, and did we write it down before we started?
 
-**A sentence for the board**, in the business's own voice. Use one of these two exactly, filling each bracket with one area name:
-- If any area scored 2 or 3: "On the autonomy map, we're in [region]. Our strongest ground is [the highest-scoring area]; our biggest gap is [the area you're starting with]. This is where I think we are; tell me if you disagree."
-- If no area scored 2 or 3: "On the autonomy map, we're in [region]. We have no strong ground yet; our biggest gap is [the area you're starting with]. This is where I think we are; tell me if you disagree."
+**A few sentences for the board**, in the business's own voice. Build them from these parts, in this order, and change nothing else:
+1. The three facts: "[question 5]. [question 4], and [question 6]."
+2. Strength, only if an area scored 2 or 3. If one or two areas share the highest score: "Our strongest ground is [area] (and [area])." If more than two do: "Several areas are in good shape." If no area scored 2 or 3: "We have no strong ground yet."
+3. The gap. If there is one: "Our first job is [the area you're starting with]." If there isn't: "No gap stands out, so our first job is to prove it on one tool."
+4. "This is where I think we are; tell me if you disagree."
+
+If four or more answers are "I don't know", leave part 2 out. In parts 2 and 3, use these names for the areas: 1 choosing where to point AI, 2 turning AI into revenue as well as savings, 3 getting the savings into the accounts, 4 showing the AI's work is right, 6 naming who answers for each tool, 7 planning where our next experienced people will learn, 8 what we own that a competitor can't buy, 9 deciding what to scale.
 
 ## Write the page
 
-Write `ai-playbook/leader-check-<date>.md` with: the business in one line, the eight areas with their status and one plain sentence each on what the answer means (one line per area, in the form `**Where you point it: gap.** Then the sentence.`), the autonomy map region with one sentence, where to start (one paragraph), the three team questions, and the board sentence.
+Write `ai-playbook/leader-check-<date>.md` with: the business in one line, the eight areas with their status and one plain sentence each on what the answer means (one line per area, in the form `**Where you point it: gap.** Then the sentence.`), the three facts with the reading, where to start (one paragraph), the three team questions, and the sentences for the board.
 
 For each gap, name the tool from How I run it that closes it (github.com/reynolds-uk/ai-playbook): 1 the four questions, 2 where the revenue is, 3 the two columns, 4 the test set, 6 the register, 7 the curriculum exercise, 8 the layer you own, 9 stages and gates.
 
 Always end the page with **Next, in Claude**: the skill from this plugin that runs the starting point, written out in full as below. It goes in the file, not only in your reply.
-- Assuming: `/ai-playbook:test-set`, then `/ai-playbook:agent-register`.
+- AI is doing more than you can vouch for: `/ai-playbook:agent-register` and `/ai-playbook:test-set`, starting with whichever is missing. If both are, the register comes first.
+- Nothing is a gap: `/ai-playbook:gate-review` on one tool.
 - Where you point it: `/ai-playbook:where-the-time-goes`. What it earns: `/ai-playbook:where-the-revenue-is`. What reaches the accounts: `/ai-playbook:two-columns`. What good looks like: `/ai-playbook:test-set`. Who's on the hook: `/ai-playbook:agent-register`. Where judgement comes from: `/ai-playbook:curriculum-grid`.
 - What you own and how you decide to scale have no skill yet: point to the layer you own and stages and gates in the repository.
 
@@ -87,6 +108,6 @@ In your reply, say that the web version at ai.valuecreator.io/where-you-are give
 ## Rules
 
 - Don't claim how they compare with other businesses. There's no data behind that.
-- The board sentence is meant to be copied into a board paper as it is. Don't reword it.
+- The sentences for the board are meant to be copied into a board paper as they are. Don't reword them.
 - Be warm and plain. The point is an honest picture, not a good score.
 - If they answer "I don't know" three or more times, say that finding out is the first job, and that the team questions are a good way to start.

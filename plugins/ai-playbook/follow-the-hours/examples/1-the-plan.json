@@ -1,0 +1,112 @@
+{
+  "$schema": "../record.schema.json",
+  "followTheHours": 1,
+  "madeUp": true,
+  "work": "A first-year associate's week",
+  "per": "a week",
+  "owner": "Priya Shah",
+  "opened": "2026-09-07",
+  "currency": "£",
+  "moneyPer": "quarter",
+  "nextReview": "2026-12-07",
+  "tasks": [
+    {
+      "name": "Drafting working papers",
+      "before": 6,
+      "after": 4,
+      "taught": "lot",
+      "how": "assist"
+    },
+    {
+      "name": "Keying data from PDFs",
+      "before": 5,
+      "after": 1,
+      "taught": "little",
+      "how": "automate"
+    },
+    {
+      "name": "Sampling invoices",
+      "before": 5,
+      "after": 2,
+      "taught": "lot",
+      "how": "automate"
+    },
+    {
+      "name": "Matching bank lines",
+      "before": 4,
+      "after": 1,
+      "taught": "little",
+      "how": "automate"
+    },
+    {
+      "name": "Explaining variances",
+      "before": 4,
+      "after": 3,
+      "taught": "lot",
+      "how": "assist"
+    },
+    {
+      "name": "Reformatting files",
+      "before": 3,
+      "after": 0,
+      "taught": "little",
+      "how": "delete"
+    },
+    {
+      "name": "Lead schedules",
+      "before": 3,
+      "after": 0,
+      "taught": "little",
+      "how": "automate"
+    },
+    {
+      "name": "Chasing documents",
+      "before": 3,
+      "after": 1,
+      "taught": "lot",
+      "how": "automate"
+    },
+    {
+      "name": "Reviewing a peer's file",
+      "before": 2,
+      "after": 1,
+      "taught": "lot",
+      "how": "assist"
+    },
+    {
+      "name": "Re-keying numbers",
+      "before": 2,
+      "after": 0,
+      "taught": "little",
+      "how": "delete"
+    },
+    {
+      "name": "Client meeting notes",
+      "before": 2,
+      "after": 1,
+      "taught": "lot",
+      "how": "automate"
+    },
+    {
+      "name": "Status emails",
+      "before": 1,
+      "after": 0,
+      "taught": "little",
+      "how": "delete"
+    }
+  ],
+  "checking": [],
+  "went": [],
+  "ai": {
+    "name": "The working-papers assistant",
+    "does": "prepare",
+    "wants": "act",
+    "standard": {
+      "right": 95,
+      "cases": 40,
+      "writtenOn": "2026-09-07"
+    }
+  },
+  "learning": [],
+  "reviews": []
+}

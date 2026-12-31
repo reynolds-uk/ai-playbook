@@ -21,11 +21,18 @@ Then the data rules, which beat cost every time:
 
 | If the step | Lean towards |
 | --- | --- |
-| uses data that mustn't leave a country or a customer's control | License in the right region, or host |
-| must work with nothing leaving the building | Run it on your own hardware |
-| has to behave identically for an auditor next year | Host, so you decide when the version changes |
+| uses data that mustn't leave a country or a customer's control | License, once you've checked which region it runs in, or host |
+| must work with nothing leaving the building | Run it on your own hardware, with its outside connections blocked and tested |
+| has to be explained to an auditor next year | Any of them, if you keep the decision, the evidence, the version and the cases |
+| must not change until you say so | Host, so you decide when the version changes |
 
 If people are cheaper for a step, say so and don't deploy there.
+
+## Check where it really runs
+
+| Step | Input is processed in | Output and logs are kept in | It may call | How we checked, and when |
+| --- | --- | --- | --- | --- |
+| | | | | |
 
 ## The Friday test
 
