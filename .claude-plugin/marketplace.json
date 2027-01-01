@@ -9,7 +9,7 @@
       "name": "ai-playbook",
       "source": "./plugins/ai-playbook",
       "description": "Run AI and product work from one place: strategy, decisions, jobs and dates. With ten more exercises from How I run it: the leader check, where the time goes, where the revenue is, the two columns, the test set, the register, a gate review, the curriculum grid, where each model runs and the self-check.",
-      "version": "4.0.0"
+      "version": "4.1.0"
     }
   ]
 }

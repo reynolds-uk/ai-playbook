@@ -124,13 +124,17 @@ test("the logo is the same width on every line, with or without colour", () => {
   assert.match(svg(), /^<svg/);
 });
 
-test("it needs nothing else, and never uses the network", () => {
+test("it needs nothing else, and sends nothing anywhere", () => {
   const pkg = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8"));
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);
   for (const f of readdirSync(new URL("..", import.meta.url)).filter((x) => x.endsWith(".mjs"))) {
     const src = readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
-    for (const [, from] of src.matchAll(/from "([^"]+)"/g)) assert.ok(from.startsWith("node:") || from.startsWith("./"), `${f} imports ${from}`);
-    assert.doesNotMatch(src, /\bfetch\(|node:https?|node:net|node:dns|child_process/, f);
+    for (const [, from] of src.matchAll(/^import .*from "([^"]+)"/gm)) assert.ok(from.startsWith("node:") || from.startsWith("./"), `${f} imports ${from}`);
+    // room.mjs shows the window. It listens on this computer, and the only address it ever asks is its own.
+    if (f === "room.mjs") {
+      assert.doesNotMatch(src, /\bfetch\(|node:https|node:net|node:dns/, f);
+      assert.deepEqual([...src.matchAll(/https?:\/\/[^\s`"')]+/g)].map((m) => m[0]).filter((u) => !/^http:\/(\/|\\\/\\\/)127/.test(u)), []);
+    } else assert.doesNotMatch(src, /\bfetch\(|node:https?|node:net|node:dns|child_process/, f);
   }
 });

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>How I run it</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="See what AI should do in your business, and what nobody should be doing at all. One question at a time, about five minutes, nothing to install.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 94'%3E%3Crect width='90' height='94' fill='%23F4F4F1'/%3E%3Cg fill='%230E1116'%3E%3Crect x='14' y='16' width='56' height='8'/%3E%3Crect x='14' y='34' width='56' height='8' opacity='.3'/%3E%3Crect x='14' y='52' width='37' height='8'/%3E%3Crect x='14' y='70' width='62' height='8'/%3E%3C/g%3E%3Cpath d='M9 40C32 36 56 39 80 35' fill='none' stroke='%23B8471B' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--HEAD-->
+<style>
+/*FONTS*/
+:root{--night:#0E1116;--lamp:#1B2029;--paper:#F4F4F1;--sheet:#fff;--ink:#0E1116;--pen:#B8471B;--penlit:#F0703A;--disp:"Space Grotesk",system-ui,sans-serif;--text:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{color-scheme:dark;--bg:var(--night);--fg:#F1F1EC;--mid:#A3A8B1;--line:rgba(241,241,236,.2);--rule:var(--penlit);--bar:#F1F1EC;--onbar:#0E1116;--gone:#3A404B;--ongone:#A3A8B1;background:var(--bg);color:var(--fg);font:17px/1.5 var(--text);transition:background-color .9s ease,color .6s ease;overflow-x:clip}
+body.day{color-scheme:light;--bg:var(--paper);--fg:var(--ink);--mid:#5B6068;--line:rgba(14,17,22,.16);--rule:var(--pen);--bar:#0E1116;--onbar:#F4F4F1;--gone:#D3D3CC;--ongone:#5B6068}
+h1:focus{outline:0}
+h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit;background:none;border:0;border-radius:0}
+button{cursor:pointer;text-align:left;padding:0}
+:focus-visible{outline:2px solid var(--rule);outline-offset:4px;border-radius:2px}
+.go{background:var(--fg);color:var(--bg);padding:13px 20px;border-radius:4px;font-weight:500;min-height:48px}
+.go:hover{opacity:.86}
+.quiet{color:var(--mid);padding:12px 0;min-height:44px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
+.quiet:hover{color:var(--fg)}
+.pen{color:var(--rule)}
+.mid{color:var(--mid)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header a,.about a{color:inherit;text-underline-offset:.3em;text-decoration-color:var(--line)}
+#lamp{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60vmax 46vmax at 78% 42%,var(--lamp),transparent 70%);transition:opacity .9s}
+.day #lamp{opacity:0}
+header{position:relative;z-index:2;display:flex;align-items:center;gap:22px;height:72px;padding:0 max(4vw,18px);max-width:1560px;margin:auto}
+#home{display:flex;align-items:center;gap:13px;font:500 19px/1 var(--disp);letter-spacing:-.02em;min-height:44px}
+#home svg{width:25px;height:26px}
+header span{flex:1}header button{white-space:nowrap}@media(max-width:480px){header{gap:16px!important}#home{font-size:17px;gap:10px}header .quiet{font-size:15px}}
+#note{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--fg);color:var(--bg);padding:11px 16px;border-radius:4px;z-index:9;max-width:calc(100vw - 32px)}
+</style>
+<div id="lamp"></div>
+<header>
+  <button id="home" aria-label="How I run it, back to the start"><svg viewBox="0 0 90 94" aria-hidden="true"><g fill="currentColor"><rect x="14" y="16" width="56" height="8"/><rect x="14" y="34" width="56" height="8" opacity=".3"/><rect x="14" y="52" width="37" height="8"/><rect x="14" y="70" width="62" height="8"/></g><path d="M9 40C32 36 56 39 80 35" fill="none" stroke="var(--rule)" stroke-width="5" stroke-linecap="round"/></svg>How I run it</button>
+  <span></span>
+  <button id="towall" class="quiet" hidden>The wall</button>
+  <button id="undo" class="quiet" hidden>Back a step</button>
+</header>
+
+<style>
+/* The room: a question on one side, the work on the other. The work is drawn the way the logo is, as bars. */
+#room{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:center;min-height:calc(100dvh - 72px);padding:12px max(4vw,18px) 64px;max-width:1560px;margin:auto}
+#ask>*{animation:in .5s cubic-bezier(.2,.7,.2,1) backwards}
+#ask>:nth-child(2){animation-delay:.05s}#ask>:nth-child(3){animation-delay:.1s}#ask>:nth-child(4){animation-delay:.15s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+#ask h1{font-size:clamp(33px,4vw,58px);margin-bottom:18px}
+#ask h1.big{font-size:clamp(40px,5.6vw,84px);line-height:1}
+#ask .about{color:var(--mid);margin-bottom:12px}
+#ask .why{color:var(--mid);max-width:34em;margin-bottom:30px;font-size:18px}
+.line{display:block;width:100%;resize:none;overflow:hidden;font:500 clamp(23px,2.3vw,33px)/1.25 var(--disp);letter-spacing:-.015em;padding:8px 0 12px;border-bottom:2px solid var(--line);caret-color:var(--rule)}
+.line:focus{outline:0;border-color:var(--fg)}
+.line::placeholder{color:var(--mid);opacity:.62}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:26px}
+.bad{color:var(--rule);margin-top:14px;min-height:1.5em}
+.opts{display:grid;border-top:1px solid var(--line)}
+.opts button{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding:13px 4px;font:500 clamp(19px,1.6vw,23px)/1.3 var(--disp);letter-spacing:-.01em;min-height:54px;transition:padding .2s,background .2s}
+.opts button:hover,.opts button[aria-pressed=true]{padding-left:14px;background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.opts b{font:400 15px var(--text);color:var(--mid);width:1.1em;flex:none}
+.opts [aria-pressed=true] b{color:var(--rule);font-weight:500}
+.form{display:grid;gap:22px}
+.form label{display:grid;gap:4px;color:var(--mid)}
+.form input,.form select{font:500 22px/1.3 var(--disp);color:var(--fg);border-bottom:2px solid var(--line);padding:6px 0 9px;min-height:46px;width:100%}
+.form select option{color:#0E1116;background:#fff}
+.form :is(input,select):focus{outline:0;border-color:var(--fg)}
+
+.stack{display:grid;gap:var(--gap,10px)}
+.row{position:relative;display:grid;grid-template-rows:1fr;transition:grid-template-rows .7s cubic-bezier(.6,0,.2,1),opacity .5s,margin .7s cubic-bezier(.6,0,.2,1)}
+.row>div{position:relative;overflow:visible;min-height:0}
+.bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:var(--w,60%);min-height:var(--h,58px);padding:8px 16px;background:var(--bar);color:var(--onbar);font:500 clamp(15px,1.25vw,18px)/1.25 var(--disp);transition:width .55s cubic-bezier(.2,.7,.2,1),background-color .4s,color .4s,opacity .4s,box-shadow .4s}
+button.bar:hover{opacity:.88}
+.bar i{font:400 14px/1.2 var(--text);opacity:.72;flex:none}
+.blank .bar{background:var(--gone);opacity:.5}
+.dim .bar{opacity:.28}
+.now .bar{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--rule)}
+.del .bar{background:var(--gone);color:var(--ongone)}
+.shrink .bar{background:repeating-linear-gradient(90deg,var(--bar) 0 2px,transparent 2px 11px);color:var(--fg);box-shadow:inset 0 0 0 2px var(--bar)}
+.shrink .bar>*{background:var(--bg);padding:2px 7px;opacity:1}
+.shrink.now .bar{box-shadow:inset 0 0 0 2px var(--bar),0 0 0 3px var(--bg),0 0 0 5px var(--rule)}
+.augment .bar{background:linear-gradient(90deg,var(--bar) 0 62%,transparent 62%);box-shadow:inset 0 0 0 2px var(--bar);color:var(--onbar)}
+.augment .bar i{color:var(--fg);opacity:1}
+.augment .bar span{max-width:58%}
+.strike{position:absolute;left:-2.4%;top:0;width:calc(var(--w,60%) + 5%);height:100%;pointer-events:none;overflow:visible}
+.strike path{fill:none;stroke:var(--rule);stroke-width:4.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.strike{animation:pen .5s .12s cubic-bezier(.5,0,.3,1) backwards}
+@keyframes pen{from{clip-path:inset(-20px 101% -20px -20px)}to{clip-path:inset(-20px -20px -20px -20px)}}
+.say{color:var(--mid);font-size:15px;padding:5px 0 2px;line-height:1.35}
+.fall{grid-template-rows:0fr;opacity:0;margin-bottom:calc(var(--gap,10px)*-1)}
+.fall>div{overflow:hidden}
+.door .bar{min-height:clamp(46px,11.5vh,130px)}
+.door .stack{--gap:clamp(22px,6.2vh,66px)}
+@media(min-width:821px){.door #side{margin-right:calc(-1*max(4vw,18px))}}
+.door .row{animation:write .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*.16s);transform-origin:left}
+@keyframes write{from{transform:scaleX(0)}}
+.door .strike path{stroke-width:13}.door .strike{animation:pen .6s .95s cubic-bezier(.5,0,.3,1) backwards}
+.limit .strike{top:calc(100% - 11px);height:20px}
+.del .say{color:var(--rule)}
+.num{font:500 clamp(74px,11vw,168px)/.86 var(--disp);letter-spacing:-.06em;display:block;margin-bottom:18px}
+@media(max-width:820px){
+ #room{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;gap:26px;padding-top:6px}
+ header{height:62px}
+ #room:not(.door) #side{order:-1;max-height:33dvh;overflow:auto;padding:6px 8px 6px 6px}
+ #room:not(.door) .stack{--gap:7px;--h:38px}
+ #room.reveal #side{order:0;max-height:none}
+ .bar{min-width:min(100%,72%)}.door .bar{min-width:0}
+ .door{align-content:space-between!important}
+ .door .bar{min-height:clamp(38px,8vh,92px)}.door .stack{--gap:clamp(18px,3.6vh,40px)}
+ @media(max-height:640px){.door .bar{min-height:34px}}
+ .door #side{order:-1;padding:10px 10px 4px 6px}
+ #ask .why{margin-bottom:20px;font-size:17px}
+ .strike path{stroke-width:3.5}.door .strike path{stroke-width:7}
+}
+</style>
+<main id="room"><section id="ask" aria-live="polite"></section><section id="side" aria-label="The work so far"><div class="stack"></div></section></main>
+
+<style>
+/* The wall: everything at once, in daylight. */
+#wall,#one{position:relative;z-index:1;padding:26px max(4vw,18px) 120px;max-width:1560px;margin:auto;animation:in .6s}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px clamp(30px,6vw,110px);align-items:end;margin-bottom:54px}
+.top h1{font-size:clamp(34px,4.6vw,68px)}
+.top p{color:var(--mid)}
+.top p b{color:var(--fg);font-weight:500}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px;margin-bottom:26px}
+.tabs button{padding:10px 0;min-height:44px;border-bottom:3px solid transparent;color:var(--mid)}
+.tabs [aria-pressed=true]{border-color:var(--fg);color:var(--fg);font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--fg)}
+.col{padding:14px 18px 34px 0;min-height:210px}
+.col+.col{padding-left:18px;border-left:1px solid var(--line)}
+.col h2{font-size:20px;letter-spacing:-.01em}
+.col h2+p{color:var(--mid);font-size:15px;line-height:1.35;margin:3px 0 20px;min-height:2.7em}
+.card{display:block;width:100%;background:var(--sheet);padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 14px 28px -20px rgba(14,17,22,.5),0 0 0 1px rgba(14,17,22,.05);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 22px 34px -20px rgba(14,17,22,.55),0 0 0 1px rgba(14,17,22,.05)}
+.card h3{font-size:18px;line-height:1.2;letter-spacing:-.01em;margin:15px 0 3px}
+.card p{font-size:15px;line-height:1.35;color:var(--mid)}
+.card .pen{margin-top:7px;color:var(--rule)}
+.mini{display:grid;gap:5px}
+.mini div{position:relative;height:7px;width:var(--w);background:var(--bar)}
+.mini .del{background:var(--gone)}
+.mini .del::after{content:"";position:absolute;left:-5px;right:-7px;top:2px;height:3px;border-radius:2px;background:var(--rule);transform:rotate(-1.6deg)}
+.mini .shrink{background:none;box-shadow:inset 0 0 0 1.5px var(--bar)}
+.mini .augment{background:linear-gradient(90deg,var(--bar) 62%,transparent 62%);box-shadow:inset 0 0 0 1.5px var(--bar)}
+.mini .blank{background:var(--gone)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px clamp(30px,6vw,110px);margin-top:54px}
+.two h2,#one h2{font-size:27px;margin-bottom:14px}
+.list{border-top:2px solid var(--fg);padding:0;list-style:none}
+.list li{border-bottom:1px solid var(--line);padding:13px 0;display:grid;gap:2px}
+.list li>button{min-height:44px}
+.list small{font-size:15px;color:var(--mid)}
+.keep{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:54px;border-top:1px solid var(--line);padding-top:10px}.keep p{font-size:15px;flex:1 1 100%}
+.never{margin-top:56px;position:relative;padding-top:18px;font:500 clamp(20px,2vw,28px)/1.25 var(--disp);letter-spacing:-.015em}
+.never svg{position:absolute;left:-1%;top:0;width:102%;height:12px;overflow:visible}
+.never path{fill:none;stroke:var(--rule);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.never svg{animation:pen 1.1s .3s cubic-bezier(.5,0,.3,1) backwards}
+#one .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:40px}
+#one h1{font-size:clamp(34px,4.6vw,64px)}
+#one .two{margin-top:0;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#one section+section{margin-top:48px}
+.facts button{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);min-height:48px}
+.facts button:hover{background:rgba(14,17,22,.04)}
+.facts button span:first-child{color:var(--mid)}
+.facts{border-top:2px solid var(--fg)}
+#one .stack{--h:46px}
+.picks{display:flex;flex-wrap:wrap;gap:10px}
+.picks button{border:1px solid var(--fg);border-radius:4px;padding:10px 15px;min-height:46px}
+.picks button:hover,.picks [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#one .form{margin-top:24px}
+#one .form input{font-size:19px}
+@media(max-width:980px){
+ .cols{display:block;border:0}.col,.col+.col{border:0;border-top:2px solid var(--fg);padding:14px 0 22px;min-height:0}.col.none{padding-bottom:14px}.col.none h2+p{margin-bottom:0}.col h2+p{min-height:0}
+ .top,.two,#one .two{grid-template-columns:minmax(0,1fr)}
+ .top{margin-bottom:36px}
+}
+</style>
+<main id="wall" hidden></main>
+<main id="one" hidden></main>
+<div id="note" role="status" hidden></div>
+
+<script type="module">
+// ---------- the playbook's own rules, unchanged: sort.mjs, core.mjs, example.mjs and pages.mjs
+/*RULES*/
+
+// ---------- the room
+const $ = (q, at = document) => at.querySelector(q);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// Set when this is running on somebody's own computer: { folder }. On the website it's null, and the browser keeps everything.
+const HERE = /*HERE*/null;
+const now = new Date();
+let TODAY = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+const KEY = "how-i-run-it";
+const PILE = { delete: "Delete", shrink: "Shrink the wait", automate: "Automate", augment: "Augment" };
+const CLASS = { delete: "del", shrink: "shrink", automate: "automate", augment: "augment" };
+// What's easiest to answer comes first, and the steps come before the paperwork.
+const ORDER = ["steps", "stage", "aim", "owner", "stopIf", "decideBy"];
+
+const fresh = () => ({ strategy: {}, items: [] });
+let D = fresh();             // what they've told it
+let V = { at: "door" };      // where they are
+let past = [];               // for Back a step
+let demo = null;             // which month of the made-up company, or null
+
+let chat = false;            // whether the last answer came from an assistant
+let seen = { strategyAt: "", strategy: "{}", items: new Map() };   // what the files said last
+let sending = Promise.resolve();
+const keep = () => {
+  if (demo !== null) return;
+  if (HERE) { sending = sending.then(send); return; }
+  try { localStorage.setItem(KEY, JSON.stringify({ D, V })); } catch { note("This browser won't keep what you type. Print the page before you close it.", true); }
+};
+let noteTimer;
+function note(text, stay) {
+  const el = $("#note");
+  el.textContent = text; el.hidden = !text;
+  clearTimeout(noteTimer);
+  if (!stay) noteTimer = setTimeout(() => { el.hidden = true; }, 3200);
+}
+const LOST = "This window has lost touch with your computer. Run the command again to carry on.";
+/** On somebody's own computer: write what's changed to their files. */
+async function send() {
+  if (demo !== null) return;
+  const body = { work: [], remove: [] };
+  if (JSON.stringify(D.strategy) !== seen.strategy) { body.strategy = D.strategy; body.strategyAt = seen.strategyAt; }
+  for (const { id, work } of D.items) { const was = seen.items.get(id); if (was?.json !== JSON.stringify(work)) body.work.push({ id, work, at: was?.at ?? null }); }
+  for (const [id, was] of seen.items) if (!D.items.some((x) => x.id === id)) body.remove.push({ id, at: was.at });
+  if (!body.strategy && !body.work.length && !body.remove.length) return;
+  let res;
+  try { res = await fetch("save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); } catch { return note(LOST, true); }
+  const out = await res.json();
+  if (res.ok) return remember(out);
+  if (res.status === 409) { take(out); return note("That changed in the chat at the same moment. Have another look."); }
+  note(out.problem, true);
+}
+const remember = (s) => { seen = { strategyAt: s.strategyAt, strategy: JSON.stringify(s.strategy), items: new Map(s.items.map((x) => [x.id, { at: x.at, json: JSON.stringify(x.work) }])) }; broken = s.broken; if (s.today) TODAY = s.today; };
+let broken = [];
+/** Somebody else has written in the files, usually their assistant. Show it, and go where the chat has got to. */
+function take(s) {
+  const was = seen;
+  remember(s);
+  const sameStrategy = was.strategy === seen.strategy;
+  const changed = s.items.filter((x) => was.items.get(x.id)?.json !== JSON.stringify(x.work)).map((x) => x.id);
+  if (sameStrategy && !changed.length && was.items.size === seen.items.size) return;
+  const next = { strategy: s.strategy, items: s.items.map(({ id, work }) => ({ id, work })) };
+  past = [];
+  if (demo !== null) { mineWas.D = next; return; }
+  const typed = $("#line")?.value;
+  const at = JSON.stringify(V);
+  D = next;
+  chat = true;
+  if (!sameStrategy && ["door", "strategy"].includes(V.at)) V = onward();
+  else if (changed.length && ["door", "name", "strategy"].includes(V.at)) { V = { at: "ask", id: changed[0] }; V = onward(); }
+  else if (changed.includes(V.id) && ["steps", "sort", "ask", "reveal"].includes(V.at)) V = onward();
+  draw();
+  if (typed && at === JSON.stringify(V) && $("#line")) { $("#line").value = typed; $("#line").oninput(); }
+  note("Written down from your chat");
+}
+const item = () => D.items.find((x) => x.id === V.id);
+const today = () => (demo === null ? TODAY : Example.TIMES[demo].today);
+const went = (to) => { chat = false; past.push(JSON.stringify({ D, V })); if (past.length > 200) past.shift(); V = to; keep(); draw(); };
+const setWork = (work) => { D = { ...D, items: D.items.map((x) => (x.id === V.id ? { ...x, work } : x)) }; };
+function nextAbout(w) {
+  // When the chat is asking, the window shows the same question.
+  if (chat) { const q = Core.nextQuestion(w); return q?.id === "steps" && w.steps?.length ? null : q; }
+  const open = Core.questionsFor(w).filter((x) => x.answer === undefined && !x.noAnswer).map((x) => x.q);
+  return open.sort((a, b) => (ORDER.indexOf(a.id) + 99) % 99 - (ORDER.indexOf(b.id) + 99) % 99)[0] ?? null;
+}
+/** Where to go after an answer. */
+function onward() {
+  const s = Core.nextAboutStrategy(D.strategy);
+  if (s) return { at: "strategy", q: s.id };
+  if (!D.items.length) return { at: "name" };
+  const w = item()?.work;
+  if (!w) return { at: "wall" };
+  if (w.steps?.length && Core.stepToAsk(w)) return { at: "sort", id: V.id };
+  if (V.at === "sort") return { at: "reveal", id: V.id };
+  const q = item().unplaced ? Core.question("stage") : nextAbout(w);
+  return q ? { at: "ask", id: V.id, q: q.id } : { at: "wall", put: V.id };
+}
+
+// ---------- the bars
+const width = (t) => `${Math.min(100, 46 + String(t).length * 1.35)}%`;
+const PEN = `<svg class="strike" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 12C24 7 58 13.500 100 7"/></svg>`;
+/** Keeps the rows that are already there, so they move instead of blinking. */
+function stack(at, rows) {
+  const had = new Map([...at.children].map((el) => [el.dataset.k, el]));
+  rows.forEach((r, i) => {
+    let el = had.get(r.k);
+    if (!el) { el = document.createElement("div"); el.dataset.k = r.k; el.innerHTML = "<div></div>"; }
+    had.delete(r.k);
+    el.className = `row ${r.cls ?? ""}`;
+    el.style.setProperty("--w", r.w ?? width(r.text));
+    el.style.setProperty("--i", i);
+    const sig = JSON.stringify([r.text, r.tag, r.say, r.cut, Boolean(r.tap)]);
+    if (el.dataset.sig !== sig) {
+      const tag = r.tap ? "button" : "div";
+      const bar = el.firstElementChild.firstElementChild;
+      if (bar && el.dataset.cut === String(Boolean(r.cut)) && bar.tagName.toLowerCase() === tag && !r.say && !$(".say", el)) bar.innerHTML = `<span>${esc(r.text)}</span>${r.tag ? `<i>${esc(r.tag)}</i>` : ""}`;
+      else el.firstElementChild.innerHTML = `<${tag} class="bar"><span>${esc(r.text)}</span>${r.tag ? `<i>${esc(r.tag)}</i>` : ""}</${tag}>${r.cut ? PEN : ""}`;
+      if (r.say) el.firstElementChild.insertAdjacentHTML("beforeend", `<p class="say">${esc(r.say)}</p>`);
+      if (r.say && r.cut) $(".strike", el).style.height = `${$(".bar", el).offsetHeight || 52}px`;
+      el.dataset.sig = sig; el.dataset.cut = Boolean(r.cut);
+    }
+    if (r.tap) $(".bar", el).onclick = r.tap;
+    if (at.children[i] !== el) at.insertBefore(el, at.children[i] ?? null);
+  });
+  had.forEach((el) => el.remove());
+}
+const aims = () => (D.strategy.want ?? []).filter((a) => Object.hasOwn(Core.AIMS, a)).map((a) => Core.AIMS[a]).join(", then ").toLowerCase();
+const first = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+function strategyRows(live = {}) {
+  const s = D.strategy;
+  const on = V.at === "strategy" ? V.q : V.at === "name" ? "work" : "";
+  const row = (k, text, blank, extra) => ({ k, text: text || "", w: text ? width(text) : blank, cls: `${text ? "" : "blank"} ${on === k ? "now" : ""}`, ...extra });
+  return [
+    row("goal", live.goal ?? s.goal, "88%"),
+    row("want", live.want ?? first(aims()), "88%"),
+    row("never", live.never ?? s.never, "60%", (live.never ?? s.never) ? { cut: true, cls: `limit ${on === "never" ? "now" : ""}` } : {}),
+    row("work", live.work, "97%"),
+  ];
+}
+function workRows(w, { tap, hide, say } = {}) {
+  const ask = V.at === "sort" ? Core.stepToAsk(w) : null;
+  return (w.steps ?? []).map((s, i) => {
+    const pile = s.moved ?? Core.place(s.answers)?.pile;
+    const gone = pile === "delete";
+    return { k: `s${i}${s.name}`, text: s.name, tag: pile ? PILE[pile] : "", cut: gone, cls: `${pile ? CLASS[pile] : ask && ask.i !== i ? "dim" : ""} ${ask?.i === i ? "now" : ""} ${hide && gone ? "fall" : ""}`, say: say && pile ? (s.moved ? "You moved it here." : Core.place(s.answers).because) : "", tap: tap ? () => tap(i) : null };
+  });
+}
+const mini = (w) => {
+  const rows = w.steps?.length ? w.steps.map((s) => [width(s.name), CLASS[s.moved ?? Core.place(s.answers)?.pile] ?? ""]) : [["90%", "blank"], ["90%", "blank"], ["60%", "blank"], ["100%", "blank"]];
+  return `<div class="mini" aria-hidden="true">${rows.slice(0, 9).map(([x, c]) => `<div class="${c}" style="--w:${x}"></div>`).join("")}</div>`;
+};
+
+// ---------- asking
+const ask = $("#ask");
+const side = $("#side .stack");
+let bad = (t) => { const el = $(".bad", ask); if (el) el.textContent = t; };
+const head = (q, about) => `${about ? `<p class="about">${esc(about)}</p>` : ""}<h1>${esc(q.ask)}</h1>${q.why ? `<p class="why">${esc(q.why)}</p>` : ""}`;
+const SAYS = { goal: "For example: win back the customers we lost", never: "For example: promise a customer money", stopIf: "For example: customers wait longer than they do today", owner: "First and last name", "ai.stoppedBy": "First and last name" };
+
+function lineAsk(q, { about, on, live, none, button = "Carry on", value = "", type }) {
+  ask.innerHTML = `${head(q, about)}<div>${type === "date" ? `<input class="line" id="line" type="date" aria-label="${esc(q.ask)}">` : `<textarea class="line" id="line" rows="1" aria-label="${esc(q.ask)}" placeholder="${esc(SAYS[q.id] ?? q.hint ?? "")}"></textarea>`}</div><div><div class="acts"><button class="go">${button}</button>${none ? `<button class="quiet none">${esc(none)}</button>` : ""}</div><p class="bad" role="alert"></p></div>`;
+  const line = $("#line");
+  line.value = value;
+  const grow = () => { if (type !== "date") { line.style.height = "0"; line.style.height = `${line.scrollHeight + 2}px`; } };
+  line.oninput = () => { grow(); bad(""); live?.(line.value); };
+  line.onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); on(line.value); } };
+  $(".go", ask).onclick = () => on(line.value);
+  if (none) $(".none", ask).onclick = () => on("none");
+  grow();
+  line.focus({ preventScroll: true });
+}
+function choiceAsk(q, options, { about, on, none }) {
+  const all = [...options, ...(none ? [{ value: "none", label: none }] : [])];
+  ask.innerHTML = `${head(q, about)}<div class="opts">${all.map((o, i) => `<button data-v="${esc(o.value)}"><b>${i + 1}</b><span>${esc(o.label)}</span></button>`).join("")}</div><p class="bad" role="alert"></p>`;
+  ask.querySelectorAll(".opts button").forEach((b) => { b.onclick = () => on(b.dataset.v); });
+}
+function rankAsk(q, { on, live }) {
+  let list = [...(D.strategy.want ?? [])];
+  ask.innerHTML = `${head(q)}<div class="opts">${Object.entries(q.options).map(([v, l]) => `<button data-v="${v}" aria-pressed="false"><b></b><span>${esc(l)}</span></button>`).join("")}</div><div><div class="acts"><button class="go">Carry on</button></div><p class="bad" role="alert"></p></div>`;
+  const show = () => {
+    ask.querySelectorAll(".opts button").forEach((b) => { const n = list.indexOf(b.dataset.v); b.setAttribute("aria-pressed", n >= 0); $("b", b).textContent = n >= 0 ? n + 1 : ""; });
+    live(list);
+  };
+  ask.querySelectorAll(".opts button").forEach((b) => { b.onclick = () => { list = list.includes(b.dataset.v) ? list.filter((x) => x !== b.dataset.v) : [...list, b.dataset.v]; bad(""); show(); }; });
+  $(".go", ask).onclick = () => (list.length ? on(list) : bad("Choose at least one."));
+  show();
+}
+const field = (f) => `<label>${esc(f.ask)}${f.optional ? " (you can leave this out)" : ""}${f.kind === "choice" ? `<select id="f-${f.id}"><option value="">Choose</option>${f.options.map((o) => `<option value="${o.value}">${esc(o.label)}</option>`).join("")}</select>` : `<input id="f-${f.id}" ${f.kind === "number" ? 'inputmode="decimal"' : f.kind === "date" ? 'type="date"' : ""} autocomplete="off">`}</label>`;
+const readForm = (fields, at) => Object.fromEntries(fields.map((f) => [f.id, $(`#f-${f.id}`, at).value]).filter(([, v]) => v !== ""));
+function formAsk(q, { about, on, none }) {
+  ask.innerHTML = `${head({ ask: q.gate ?? q.ask, why: q.why }, about)}<div class="form">${q.fields.map(field).join("")}</div><div><div class="acts"><button class="go">Carry on</button><button class="quiet none">${esc(none)}</button></div><p class="bad" role="alert"></p></div>`;
+  $(".go", ask).onclick = () => on(readForm(q.fields, ask));
+  $(".none", ask).onclick = () => on("none");
+}
+
+// ---------- each place
+function door() {
+  const mine = Object.keys(D.strategy).length > 0;
+  ask.innerHTML = `<h1 class="big">How I run it</h1><p class="why">See what AI should do in your business, and what nobody should be doing at all.</p><div class="acts"><button class="go" id="start">${mine ? "Carry on" : "Start with my business"}</button><button class="quiet" id="look">Look round a made-up one</button></div><p class="about" style="margin-top:34px">${mine && !HERE ? '<button class="quiet" id="clear">Clear mine and start again</button>' : HERE ? `About five minutes. Answer here, or in your chat. It's kept in ${esc(HERE.folder)} on this computer.` : "About five minutes. What you type stays in this browser."}</p><p class="about"><a href="https://ai.valuecreator.io/how-i-run-it" ${HERE ? 'target="_blank" rel="noopener noreferrer"' : ""}>By David Reynolds</a></p>`;
+  $("#start").onclick = () => went(V.back ?? onward());
+  $("#look").onclick = lookRound;
+  if (mine && !HERE) $("#clear").onclick = (e) => { if (e.target.dataset.sure) { D = fresh(); past = []; V = { at: "door" }; keep(); draw(); } else { e.target.dataset.sure = 1; e.target.textContent = "Press again to clear everything you've typed"; } };
+  stack(side, [["a", "88%"], ["b", "88%", true], ["c", "58%"], ["d", "97%"]].map(([k, w, cut]) => ({ k, text: "", w, cut, cls: cut ? "del" : "" })));
+}
+let mineWas = null;
+const lookRound = () => { mineWas = { D, V }; demo = 0; past = []; loadDemo(); V = { at: "wall" }; draw(); };
+const loadDemo = () => { const c = Example.company(demo); D = { strategy: c.strategy, items: c.items }; };
+
+function strategy() {
+  const q = Core.STRATEGY.find((x) => x.id === V.q);
+  const on = (v) => { const got = Core.putStrategy(D.strategy, q.id, v); if (got.problem) return bad(got.problem); const s = got.strategy; past.push(JSON.stringify({ D, V })); D = { ...D, strategy: s }; V = V.then ?? onward(); keep(); draw(); };
+  if (q.kind === "rank") rankAsk(q, { on, live: (l) => stack(side, strategyRows({ want: first(l.map((a) => Core.AIMS[a]).join(", then ").toLowerCase()) })) });
+  else { lineAsk(q, { on, none: q.none, value: D.strategy[q.id] ?? "", live: (t) => stack(side, strategyRows({ [q.id]: t.trim() })) }); stack(side, strategyRows()); }
+}
+const WORKED = { name: Sort.EXAMPLE.work, steps: Sort.EXAMPLE.steps };
+function name() {
+  lineAsk({ id: "name", ask: D.items.length ? "What's the next piece of work?" : "What's one thing you're using AI for, or thinking about?", why: "Name the work, whatever the software is called.", hint: "For example: paying a supplier" }, {
+    live: (t) => stack(side, strategyRows({ work: t.trim() })),
+    on: (t) => {
+      if (!t.trim()) return bad("Give it a name.");
+      const base = t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "work";
+      let id = base; for (let i = 2; D.items.some((x) => x.id === id); i += 1) id = `${base}-${i}`;
+      past.push(JSON.stringify({ D, V }));
+      D = { ...D, items: [...D.items, { id, unplaced: true, work: { ...Core.newWork(t, TODAY), stage: "ideation" } }] };
+      V = { at: "steps", id, list: [] }; keep(); draw();
+    },
+  });
+  stack(side, strategyRows());
+}
+function steps() {
+  const q = Core.question("steps");
+  const w = item().work;
+  const list = V.list ?? [];
+  const show = (typing = "") => {
+    const rows = list.map((t, i) => ({ k: `t${i}${t}`, text: t, tag: "Remove", tap: () => { list.splice(i, 1); keep(); show(); enough(); $("#line").focus(); } }));
+    const blanks = Math.max(0, 4 - list.length);
+    if (typing || blanks) rows.push({ k: "typing", text: typing, w: typing ? width(typing) : "70%", cls: typing ? "now" : "blank" });
+    for (let i = 1; i < blanks; i += 1) rows.push({ k: `b${i}`, text: "", w: ["", "88%", "60%", "97%"][i], cls: "blank" });
+    stack(side, rows);
+  };
+  const enough = () => { $("#done").hidden = list.length < 2; $("#eg").hidden = list.length > 0; };
+  const add = (t) => {
+    const more = Core.readSteps(t);
+    if (!more.length) return list.length >= 2 ? finish() : bad("Type a step, then press Enter.");
+    list.push(...more); V.list = list; keep(); $("#line").value = ""; bad(""); show(); enough();
+    $("#side").scrollTop = 9999;
+  };
+  const finish = () => { if ($("#line").value.trim()) add($("#line").value); const got = Core.put(w, "steps", list.map((n) => ({ name: n }))); if (got.problem) return bad(got.problem); past.push(JSON.stringify({ D, V })); setWork(got.work); V = onward(); keep(); draw(); };
+  lineAsk({ id: "steps", ask: "How is it done today?", why: "One step at a time, roughly. Include the waiting.", hint: "First, somebody…" }, { about: w.name, on: add, live: show, button: "Add step" });
+  $(".acts", ask).insertAdjacentHTML("beforeend", `<button class="quiet" id="done">That's all of them</button><button class="quiet" id="eg">Use an example</button><button class="quiet" id="new">${esc(q.none)}</button>`);
+  $("#done").onclick = finish;
+  $("#eg").onclick = () => { add(WORKED.steps); };
+  $("#new").onclick = () => { past.push(JSON.stringify({ D, V })); setWork(Core.put(w, "steps", "none").work); V = onward(); keep(); draw(); };
+  show(); enough();
+}
+function sort() {
+  const w = item().work;
+  const { i, step, q } = Core.stepToAsk(w);
+  const ab = Sort.QUESTIONS[q];
+  const before = i > 0 ? w.steps[i - 1] : null;
+  choiceAsk({ ask: ab.ask }, Object.entries(ab.options).map(([value, label]) => ({ value, label })), {
+    about: `“${step.name}”, step ${i + 1} of ${w.steps.length}`,
+    on: (v) => {
+      past.push(JSON.stringify({ D, V }));
+      setWork({ ...w, steps: w.steps.map((s, n) => (n === i ? { ...s, answers: { ...s.answers, [q]: v } } : s)) });
+      const done = Core.place(item().work.steps[i].answers);
+      keep();
+      stack(side, workRows(item().work));
+      // Let them watch the pen before the next question.
+      ask.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+      const to = V;
+      setTimeout(() => { if (V === to) { V = onward(); keep(); draw(); } }, done && !calm ? (done.pile === "delete" ? 850 : 450) : 0);
+    },
+  });
+  stack(side, workRows(w));
+  side.children[i]?.scrollIntoView({ block: "nearest" });
+}
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function reveal() {
+  const w = item().work;
+  const r = Core.report(w.name, w.steps);
+  const gone = r.counts.delete;
+  let hidden = false;
+  ask.innerHTML = `<p class="about">${esc(w.name)}</p><h1>${gone ? `<span class="num">${gone}</span>` : ""}${esc(gone ? r.headline.replace(/^\S+ of/, "of") : r.headline)}</h1><p class="why">${esc(r.notes.join(" "))}</p>${r.first ? `<p style="max-width:34em"><b style="font-weight:500">Do this first.</b> ${esc(r.first.title)}. ${esc(r.first.todo)}</p>` : ""}<div class="acts"><button class="go">Carry on</button>${gone ? '<button class="quiet" id="peek"></button>' : ""}</div>`;
+  const show = () => { stack(side, workRows(w, { hide: hidden, say: !hidden })); if ($("#peek")) $("#peek").textContent = hidden ? "Show me what went" : "Take them out"; };
+  if (gone) $("#peek").onclick = () => { hidden = !hidden; show(); };
+  $(".go", ask).onclick = () => went(onward());
+  show();
+  const here = V;
+  if (gone) setTimeout(() => { if (V === here && !hidden) { hidden = true; show(); } }, 2600);
+}
+function one_question() {
+  const w = item().work;
+  const q = Core.question(V.q);
+  const then = V.then;
+  const on = (v) => {
+    let value = v;
+    if (q.kind === "entries" && v !== "none") value = [...(w.results ?? []), v];
+    const got = Core.put(w, q.id, value);
+    if (got.problem) return bad(got.problem.replace(/^(\w+): /, ""));
+    past.push(JSON.stringify({ D, V }));
+    setWork(got.work);
+    if (q.id === "stage") D.items = D.items.map(({ unplaced, ...x }) => (x.id === V.id ? x : { ...x, ...(unplaced ? { unplaced } : {}) }));
+    V = then ?? onward(); keep(); draw();
+  };
+  const has = q.id.split(".").reduce((o, k) => o?.[k], w);
+  const about = w.name;
+  if (q.kind === "choice") choiceAsk(q, q.options, { about, on, none: q.none });
+  else if (q.fields) formAsk(q, { about, on, none: q.none });
+  else lineAsk(q, { about, on, none: q.none, value: q.kind === "date" ? has ?? q.suggest(w, TODAY) : has ?? "", type: q.kind });
+  const p = Core.progress(w);
+  stack(side, w.steps?.length ? workRows(w) : [["a", "88%"], ["b", "88%"], ["c", "58%"], ["d", "97%"]].map(([k, x], i) => ({ k, text: i ? "" : w.name, w: x, cls: i ? "blank" : "" })));
+}
+
+// ---------- the wall
+const money = (all, n) => `${esc(all.currency)}${n.toLocaleString("en-GB")}`;
+function wall() {
+  const at = $("#wall");
+  const all = Core.readAll(D.items, D.strategy, today());
+  const s = D.strategy;
+  const before = new Map([...at.querySelectorAll(".card")].map((c) => [c.dataset.id, c.getBoundingClientRect()]));
+  const card = (x) => { const f = x.flags[0]; return `<button class="card" data-id="${esc(x.id)}">${mini(x.work)}<h3>${esc(x.name)}</h3><p>${esc(x.owner ?? "")}</p>${f ? `<p class="pen">${esc(f.title)}</p>` : x.stage !== "stopped" && x.left ? "<p>A few questions left</p>" : ""}</button>`; };
+  const T = demo === null ? null : Example.TIMES[demo];
+  const cols = all.board.filter((c) => c.id !== "stopped");
+  const stopped = all.board.find((c) => c.id === "stopped").work;
+  at.innerHTML = `${T ? `<div class="tabs" role="group" aria-label="Time of year">${Example.TIMES.map((t, i) => `<button data-t="${i}" aria-pressed="${i === demo}">${t.title}</button>`).join("")}</div>` : ""}
+  <div class="top"><div><p>${T ? "Larkfield Supplies, a made-up company. This year:" : "This year"}</p><h1>${esc(s.goal)}</h1></div><div>${T ? `<p style="color:var(--fg)">${esc(T.story)} ${esc(T.see)}</p>` : all.want.length ? `<p>AI is for: <b>${esc(aims())}</b></p>` : ""}${all.banked || all.claimed ? `<p>In the accounts: <b>${money(all, all.banked)}</b> a quarter. Claimed: <b>${money(all, all.claimed)}</b></p>` : ""}<div class="acts" style="margin-top:14px">${T ? '<button class="go" id="mine">Start with my business</button>' : '<button class="go" id="add">Add a piece of work</button>'}</div></div></div>
+  <div class="cols">${cols.map((c) => `<section class="col ${c.work.length ? "" : "none"}"><h2>${c.name}</h2><p>${Core.STAGES.find((x) => x.id === c.id).does}</p>${c.work.map(card).join("")}</section>`).join("")}</div>
+  <div class="two"><section><h2>This week</h2><ul class="list">${all.week.map((x) => `<li><button data-id="${esc(x.id)}"><span class="${x.kind === "flag" || x.late ? "pen" : ""}">${esc(x.title)}</span><br><small>${esc([x.name, x.who, x.on && Core.longDate(x.on)].filter(Boolean).join(", "))}. ${esc(x.next)}</small></button></li>`).join("") || "<li>Nothing needs anybody this week.</li>"}</ul></section>
+  <section><h2>${all.notes.length ? "Worth asking" : stopped.length ? "Stopped" : ""}</h2>${all.notes.length ? `<ul class="list">${all.notes.map((n) => `<li><span>${esc(n.title)}</span><small>${esc(n.next)}</small></li>`).join("")}</ul>` : ""}${stopped.length ? `${all.notes.length ? '<h2 style="margin-top:40px">Stopped</h2>' : ""}<ul class="list">${stopped.map((x) => `<li><button data-id="${esc(x.id)}">${esc(x.name)}<br><small>${esc(x.work.decisions?.at(-1)?.why ?? "")}</small></button></li>`).join("")}</ul>` : ""}</section></div>
+  ${broken.length && !T ? `<section style="margin-top:54px"><h2 style="font-size:27px;margin-bottom:14px">Can't be read</h2><ul class="list">${broken.map((x) => `<li><span class="pen">${esc(x.id)}</span><small>${esc(x.problem)}</small></li>`).join("")}</ul></section>` : ""}
+  ${T ? "" : `<div class="keep"><button class="quiet" id="print">A page for the board</button><button class="quiet" id="dates">Dates for your diary</button>${HERE ? "" : '<button class="quiet" id="copy">Save a copy</button><button class="quiet" id="bring">Open a copy</button><input type="file" id="file" accept=".json,application/json" hidden aria-label="A copy to open">'}<p class="mid">${HERE ? `Kept in ${esc(HERE.folder)} on this computer.` : "It's all kept in this browser, on this device. Save a copy if you want to be sure of it."}</p></div>`}
+  ${s.never ? `<p class="never"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6C22 2 60 8 100 3"/></svg>Never without a person: ${esc(s.never.charAt(0).toLowerCase() + s.never.slice(1))}</p>` : ""}`;
+  at.querySelectorAll("[data-id]").forEach((b) => { b.onclick = () => went({ at: "one", id: b.dataset.id }); });
+  at.querySelectorAll("[data-t]").forEach((b) => { b.onclick = () => { demo = Number(b.dataset.t); loadDemo(); wall(); $(`[data-t="${demo}"]`, at).focus(); }; });
+  if (T) $("#mine").onclick = () => leaveDemo(true); else {
+    $("#add").onclick = () => went({ at: "name" });
+    // A page in a tab of its own, ready to print.
+    $("#print").onclick = () => { const url = URL.createObjectURL(new Blob([Pages.boardPage(D.items, D.strategy, TODAY)], { type: "text/html" })); const a = Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener" }); a.click(); setTimeout(() => URL.revokeObjectURL(url), 60000); };
+    $("#dates").onclick = () => { if (!D.items.some((x) => x.work.decideBy || Core.openJobs(x.work).length)) return note("There are no dates yet."); hand("dates.ics", Pages.calendar(D.items, TODAY), "text/calendar"); };
+    if (!HERE) {
+      $("#copy").onclick = () => hand(`how-i-run-it-${TODAY}.json`, JSON.stringify({ playbook: 1, strategy: D.strategy, items: D.items.map(({ id, work }) => ({ id, work })) }, null, 2), "application/json");
+      $("#bring").onclick = () => $("#file").click();
+      $("#file").onchange = (e) => e.target.files[0]?.text().then(bring);
+    }
+  }
+  // Cards travel to where they've moved.
+  if (!calm) at.querySelectorAll(".card").forEach((c) => {
+    const a = before.get(c.dataset.id); const b = c.getBoundingClientRect();
+    if (a?.width && (a.left !== b.left || a.top !== b.top)) c.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.5,0,.1,1)" });
+    else if (c.dataset.id === V.put) c.animate([{ opacity: 0, transform: "translateY(-50px) scale(1.25) rotate(-2deg)" }, { opacity: 1, transform: "none" }], { duration: 800, delay: 500, fill: "backwards", easing: "cubic-bezier(.3,0,.1,1)" });
+    else if (!a && before.size) c.animate([{ opacity: 0 }, { opacity: 1 }], 500);
+  });
+}
+function hand(name, text, type) { const url = URL.createObjectURL(new Blob([text], { type })); Object.assign(document.createElement("a"), { href: url, download: name }).click(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
+function bring(text) {
+  let c;
+  try { c = JSON.parse(text); } catch {}
+  const ok = c?.playbook === 1 && c.strategy && typeof c.strategy === "object" && Array.isArray(c.items) && c.items.every((x) => typeof x?.id === "string" && !Core.problemsWith(x.work).length) && (c.strategy.want === undefined || Array.isArray(c.strategy.want));
+  if (!ok) return note("That isn't a copy of this.");
+  past.push(JSON.stringify({ D, V }));
+  D = { strategy: c.strategy, items: c.items.map(({ id, work }) => ({ id, work })) };
+  keep(); draw(); note("Opened. Back a step puts yours back.");
+}
+function leaveDemo(on) { demo = null; D = mineWas.D; past = []; const back = mineWas.V.at === "door" ? mineWas.V.back : mineWas.V; V = on === true ? back ?? onward() : { at: "door", back }; keep(); draw(); }
+
+// ---------- one piece of work
+function one() {
+  const at = $("#one");
+  const w = item().work;
+  const flags = Core.flagsFor(w, today());
+  const jobs = Core.openJobs(w);
+  const sorted = w.steps?.length && !Core.stepToAsk(w);
+  const job = Core.suggestedJob(w);
+  const facts = Core.questionsFor(w).filter((x) => x.q.id !== "steps" && (x.answer !== undefined || x.noAnswer));
+  const more = item().unplaced || nextAbout(w) || (w.steps?.length && Core.stepToAsk(w));
+  at.innerHTML = `<div class="head"><div><p class="mid">${esc(Core.stageName(w.stage ?? "ideation"))}${w.owner ? `. ${esc(w.owner)} answers for it` : ""}</p><h1>${esc(w.name)}</h1></div>${more ? '<button class="go" id="more">Answer the rest</button>' : ""}</div>
+  <div class="two"><div><section><h2>${sorted ? esc(Core.report(w.name, w.steps).headline) : "The steps"}</h2><div class="stack"></div>${w.steps?.length ? '<p class="mid" style="margin-top:14px">Press a step to answer it again.</p>' : '<button class="quiet" id="list">List the steps</button>'}</section>
+  ${flags.length ? `<section><h2>What's wrong</h2><ul class="list">${flags.map((f) => `<li><span class="pen">${esc(f.title)}</span><small>${esc(f.next)}</small></li>`).join("")}</ul></section>` : ""}</div>
+  <div><section><h2>Decide</h2><div class="picks">${Core.decisionsFor(w).map((d) => `<button data-d="${d.id}" aria-pressed="false">${esc(d.label)}</button>`).join("")}</div><div id="deciding"></div></section>
+  <section><h2>Jobs</h2><ul class="list">${jobs.map((j) => `<li><span>${esc(j.what)}</span><small>${esc(j.who)}, by ${Core.longDate(j.by)}</small><button class="quiet" data-j="${esc(j.id)}">It's done</button></li>`).join("") || "<li class='mid'>No jobs yet.</li>"}</ul><button class="quiet" id="addjob">${job ? `Add a job: ${esc(job.what)}` : "Add a job"}</button><div id="jobbing"></div></section>
+  <section><h2>What you've said</h2><div class="facts">${facts.map((x) => `<button data-q="${x.q.id}"><span>${esc(x.q.short)}</span><span class="${x.noAnswer ? "pen" : ""}">${esc(x.noAnswer ? x.q.none : Core.inWords(x.q, x.answer))}</span></button>`).join("")}</div></section>
+  ${w.decisions?.length ? `<section><h2>Decided so far</h2><ul class="list">${[...w.decisions].reverse().map((d) => `<li><span>${esc(Core.decisionWords(d))}</span><small>${Core.longDate(d.on, true)}. ${esc(d.by)}: ${esc(d.why)}${d.missing ? ` Still missing: ${esc(d.missing.join("; "))}.` : ""}</small></li>`).join("")}</ul></section>` : ""}</div></div>`;
+  if (w.steps?.length) stack($(".stack", at), workRows(w, { say: true, tap: (i) => { past.push(JSON.stringify({ D, V })); setWork({ ...w, steps: w.steps.map((s, n) => (n === i ? { name: s.name, answers: {} } : s)) }); V = { at: "sort", id: V.id }; keep(); draw(); } }));
+  else { stack($(".stack", at), ["88%", "88%", "58%", "97%"].map((x, i) => ({ k: `b${i}`, text: "", w: x, cls: "blank" }))); $("#list").onclick = () => went({ at: "steps", id: V.id, list: [] }); }
+  if (more) $("#more").onclick = () => went(w.steps?.length || (w.noAnswer ?? []).includes("steps") ? onward() : { at: "steps", id: V.id, list: [] });
+  at.querySelectorAll("[data-q]").forEach((b) => { b.onclick = () => went({ at: "ask", id: V.id, q: b.dataset.q, then: { at: "one", id: V.id } }); });
+  const change = (got, box) => { if (got.problem) { $(".bad", box).textContent = got.problem; return; } past.push(JSON.stringify({ D, V })); setWork(got.work); keep(); draw(); };
+  at.querySelectorAll("[data-j]").forEach((b) => { b.onclick = () => change(Core.closeJob(w, b.dataset.j, "done", today())); });
+  const jf = [{ id: "what", kind: "text", ask: "What's the job?" }, { id: "who", kind: "person", ask: "Who'll do it?" }, { id: "by", kind: "date", ask: "By when?" }];
+  $("#addjob").onclick = () => { const box = $("#jobbing"); box.innerHTML = `<div class="form">${jf.map(field).join("")}</div><div class="acts"><button class="go">Add it</button></div><p class="bad" role="alert"></p>`; $("#f-what").value = job?.what ?? ""; $("#f-by").value = Core.daysOn(today(), 14); (job ? $("#f-who") : $("#f-what")).focus(); $(".go", box).onclick = () => change(Core.addJob(w, readForm(jf, box)), box); };
+  const df = [{ id: "by", kind: "person", ask: "Who decided?" }, { id: "why", kind: "text", ask: "Why?" }];
+  at.querySelectorAll("[data-d]").forEach((b) => { b.onclick = () => {
+    at.querySelectorAll("[data-d]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const box = $("#deciding"); const miss = Core.missingFor(w, b.dataset.d);
+    box.innerHTML = `${miss.length ? `<p class="pen" style="margin-top:18px">You can, but ${esc(miss.join(", and "))}. That goes on the record.</p>` : ""}<div class="form">${df.map(field).join("")}</div><div class="acts"><button class="go">${esc(b.textContent)}</button></div><p class="bad" role="alert"></p>`;
+    $("#f-by", box).focus();
+    $(".go", box).onclick = () => change(Core.decide(w, { ...readForm(df, box), decision: b.dataset.d, today: today() }), box);
+  }; });
+}
+
+// ---------- drawing whichever place they're in
+const PLACES = { door, strategy, name, steps, sort, reveal, ask: one_question, wall, one };
+function draw() {
+  if (V.id && !item()) V = { at: "wall" };
+  const day = V.at === "wall" || V.at === "one";
+  document.body.classList.toggle("day", day);
+  $("#room").hidden = day; $("#wall").hidden = V.at !== "wall"; $("#one").hidden = V.at !== "one";
+  $("#room").className = V.at;
+  $("#towall").hidden = V.at === "wall" || V.at === "door" || !D.items.length;
+  $("#undo").hidden = !past.length || V.at === "door";
+  scrollTo(0, 0);
+  PLACES[V.at]();
+  // Somebody using a keyboard or a screen reader starts from the new question.
+  if (!document.activeElement || document.activeElement === document.body) { const h = $("h1", $(`#${day ? V.at : "ask"}`)); if (h && V.at !== "door") { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+}
+$("#home").onclick = () => { if (demo !== null) return leaveDemo(); if (V.at !== "door") { const back = V; past.push(JSON.stringify({ D, V })); V = { at: "door", back }; keep(); draw(); } };
+$("#towall").onclick = () => went({ at: "wall" });
+$("#undo").onclick = () => { const p = JSON.parse(past.pop()); D = p.D; V = p.V; keep(); draw(); };
+addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || $("#room").hidden) return;
+  const b = /^[1-9]$/.test(e.key) && ask.querySelectorAll(".opts button")[e.key - 1];
+  if (b && !b.disabled) b.click();
+});
+
+const GO = { demo: lookRound, add: () => { V = { at: "name" }; draw(); }, strategy: () => { V = { at: "strategy", q: "goal", then: { at: "wall" } }; draw(); } };
+async function start() {
+  const at = decodeURIComponent(location.hash.slice(1));
+  if (HERE) {
+    let s;
+    try { s = await (await fetch("state")).json(); } catch { return note(LOST, true); }
+    remember(s);
+    D = { strategy: s.strategy, items: s.items.map(({ id, work }) => ({ id, work })) };
+    if (D.items.length) V = { at: "wall" };
+    const live = new EventSource("live");
+    live.onmessage = () => { sending = sending.then(async () => { try { take(await (await fetch("state")).json()); } catch {} }); };
+    let down;
+    live.onerror = () => { down ??= setTimeout(() => note(LOST, true), 4000); };
+    live.onopen = () => { clearTimeout(down); if (down) { down = undefined; note(""); } };
+  } else {
+    let was;
+    try { was = JSON.parse(localStorage.getItem(KEY)); } catch {}
+    if (was?.D?.strategy && Array.isArray(was.D.items) && was.D.items.every((x) => !Core.problemsWith(x.work).length) && Object.hasOwn(PLACES, was.V?.at ?? "")) { D = was.D; V = was.V.at === "door" ? was.V : { at: "door", back: was.V }; }
+  }
+  if (at.startsWith("work-") && D.items.some((x) => x.id === at.slice(5))) V = { at: "one", id: at.slice(5) };
+  draw();
+  if (Object.hasOwn(GO, at) && (at === "demo" || D.strategy.goal)) GO[at]();
+  if (at) history.replaceState(null, "", location.pathname);
+}
+addEventListener("hashchange", () => { if (location.hash.length > 1) location.reload(); });
+start();
+</script>
+</body>
+</html>

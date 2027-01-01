@@ -4,9 +4,11 @@
 npx how-i-run-it
 ```
 
-It opens in a terminal and keeps three things: what your business wants from AI, where each piece of work has got to, and what needs somebody this week. It needs [Node](https://nodejs.org) 20 or later. There's no account, no AI in it and nothing to install first.
+It opens a window in your browser and keeps three things: what your business wants from AI, where each piece of work has got to, and what needs somebody this week. It needs [Node](https://nodejs.org) 20 or later. There's no account, no AI in it and nothing to install first.
 
-Look at **See it running** before you start. It's a made-up company over a year, and it takes a minute.
+Pick **Look round a made-up one** before you start. It's a company over a year, and it takes a minute.
+
+If you'd rather stay in the terminal, `npx how-i-run-it --terminal` does the same things there. It does that by itself when there's no screen, such as over SSH.
 
 ## What it asks
 
@@ -70,7 +72,7 @@ Say this to any assistant that can use a terminal:
 
 > Run npx how-i-run-it brief and take me through what it says.
 
-It's given one question at a time to put to you, and writes down what you say. It can't decide. A decision needs a person's name and a reason, and the software turns down "the team", "IT" and the name of any assistant.
+It opens the window, then it's given one question at a time to put to you, and writes down what you say. Each answer appears in the window as it's written. You can answer in either place. It can't decide. A decision needs a person's name and a reason, and the software turns down "the team", "IT" and the name of any assistant.
 
 To have it there all the time, it's also an MCP server:
 
@@ -85,7 +87,8 @@ codex mcp add how-i-run-it -- npx -y how-i-run-it mcp
 
 | | |
 | --- | --- |
-| `how-i-run-it` | Open it |
+| `how-i-run-it` | Open it. `--terminal` keeps it in the terminal |
+| `how-i-run-it room` | Open the window and say where it is, for an assistant |
 | `how-i-run-it demo` | The made-up company |
 | `how-i-run-it board` | A page for the board, ready to print |
 | `how-i-run-it page <work>` | One piece of work, in Markdown |
@@ -96,11 +99,13 @@ Install it with `npm install -g how-i-run-it` and the command is also `playbook`
 
 ## Where it's kept
 
-In plain files, in a folder called `ai-playbook` in your home folder or the project you're in. You choose the first time. Commit it, copy it or delete it.
+In plain files, in a folder called `ai-playbook` in the folder you're in when you start. After that it's found from there and anything inside it. If there's one in your home folder, that's used everywhere else. The window says which one it's using. Commit it, copy it or delete it.
 
 - `strategy.json`: what you want
 - `work/<name>.json`: one file for each piece of work, with its steps, jobs and decisions
 
-Nothing is sent anywhere. The [tests](test/) check that there's no network code in it.
+Nothing is sent anywhere. The window is a small server on your own computer. Nothing else on your network can reach it, it has an address nobody can guess, other websites can't read it or write to it, and it stops ten minutes after you close the window. The [tests](test/room.test.mjs) check each of those, and check there's no other network code.
+
+It uses IBM Plex Sans and Space Grotesk. [Their licence](FONTS).
 
 Apache 2.0. By David Reynolds, from [How I run it](https://ai.valuecreator.io/how-i-run-it).

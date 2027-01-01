@@ -4,13 +4,15 @@
 
 This is the playbook I use, and a tool that runs it with you. It starts with what your business has to get right this year. Then it takes each piece of work through a few decisions, and keeps the jobs and dates in one place. By David Reynolds. The thinking behind it is at [ai.valuecreator.io](https://ai.valuecreator.io).
 
-![The playbook in a terminal: a made-up company over one year. Each screen shows what the company wants from AI, what needs somebody this week, and every piece of work. The ones that were stopped are crossed out, with why.](images/playbook.gif)
+![The room: the steps in paying a supplier, each drawn as a bar. It asks why each one is there, and a pen crosses out the two that nobody needs. The piece of work then goes up on a wall, by stage.](images/room.gif)
 
 ```bash
 npx how-i-run-it
 ```
 
-It needs [Node](https://nodejs.org) 20 or later. There's no account and nothing to set up, and what you type stays in files on your computer. Pick **See it running** first. That's the made-up company in the picture, and it takes a minute.
+It opens in your browser. It needs [Node](https://nodejs.org) 20 or later, there's no account and nothing to set up, and what you type stays in files on your computer. Or [use it on the site](https://ai.valuecreator.io/room) with nothing to install, and what you type stays in your browser.
+
+Pick **Look round a made-up one** first. It's a company over a year, and it takes a minute. If you'd rather stay in the terminal, add `--terminal`.
 
 ## How it works
 
@@ -28,7 +30,7 @@ Say this to any assistant that can use a terminal:
 
 > Run npx how-i-run-it brief and take me through what it says.
 
-It asks you the questions one at a time and writes down your answers. It can't decide for you: a decision needs a person's name and a reason.
+It opens the room beside your chat, asks you the questions one at a time and writes down your answers. You can watch them go in, or answer there yourself. It can't decide for you: a decision needs a person's name and a reason.
 
 In Claude Code there's a plugin, with ten more exercises from the playbook:
 
