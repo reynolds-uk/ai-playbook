@@ -7,7 +7,7 @@ Each skill interviews you in plain English, one question at a time, and writes a
 ## Start here
 
 - **If you lead a business:** ask for the leader check. Nine plain questions, five minutes, and one page with where you stand, one place to start and a few sentences for your board.
-- **If AI has been in use for a few months:** ask "what did we do with the hours?" It follows the time AI gave back on one piece of work, and gives you one thing to do first.
+- **If you have several AI projects, or you're about to:** ask it to run the playbook. It starts with what the business wants, then keeps each piece of work, its decisions, its jobs and its dates in one place.
 - **If you're the one building it:** ask for the self-check. Thirty statements that only count if you can show the evidence.
 
 You don't need the skill names. Asking "how is our AI going?" or "who is accountable for the AI acting in our name?" is enough.
@@ -17,7 +17,7 @@ You don't need the skill names. Asking "how is our AI going?" or "who is account
 | Skill | What it does |
 | --- | --- |
 | Leader check | Nine questions and one page: where you stand, one place to start, three questions for the team, a few sentences for the board |
-| Follow the hours | Where the hours AI gave back went, what reached the accounts, whether the AI has earned what it does, and whether people can still do the work |
+| Run the playbook | The whole picture: what you want from AI, a few decisions about each piece of work, and what needs somebody this week |
 | Where the time goes | One workflow end to end, the waiting found, and every step sorted into delete, automate or augment |
 | Where the revenue is | Four questions for finding revenue, not only savings, and a check of how you charge |
 | The two columns | What AI is said to save, kept apart from what reached the accounts |
@@ -35,13 +35,13 @@ Every skill writes into one folder, `ai-playbook/`, where you're working, and re
 ## What it does and doesn't do
 
 - It only reads and writes files in the `ai-playbook/` folder. It makes no network calls and sends nothing anywhere.
-- It comes with one small program, [Follow the hours](https://github.com/reynolds-uk/ai-playbook/tree/main/follow-the-hours), which runs on your computer when Claude starts. It can only read, and only inside the folder you're working in. It needs Node 20 or later. Without that, the other ten skills still work.
+- It comes with [one small program](https://github.com/reynolds-uk/ai-playbook/tree/main/playbook), which runs on your computer when Claude starts. It keeps your answers in `ai-playbook/`, in the folder you're working in or your home folder if you already use it there. It won't write down a decision without a person's name and a reason. It needs Node 20 or later. Without that, the other ten skills still work.
 - Don't paste anything confidential into a tool your business doesn't control. Describe the work instead; the skills remind you.
 - The judgements are yours. The skills draft the grid, the register or the page; what a task taught, what good looks like and who's accountable have to come from you.
 
 ## Tested like the rest of the playbook
 
-The plugin has its own test set, as the playbook says every AI tool should: twenty-two cases with the right outcome marked, run with `claude plugin eval`. The rule is that they run on every change. I've broken it twice, and the register says when. The grade of each skill and the last results, including what still fails, are in [REGISTER.md](https://github.com/reynolds-uk/ai-playbook/blob/main/plugins/ai-playbook/REGISTER.md).
+The plugin has its own test set, as the playbook says every AI tool should: twenty-three cases with the right outcome marked, run with `claude plugin eval`. The rule is that they run on every change. I've broken it twice, and the register says when. The grade of each skill and the last results, including what still fails, are in [REGISTER.md](https://github.com/reynolds-uk/ai-playbook/blob/main/plugins/ai-playbook/REGISTER.md).
 
 ## More
 

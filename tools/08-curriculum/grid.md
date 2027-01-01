@@ -7,7 +7,7 @@ Score each task high or low on two things: what the output is worth, and how muc
 
 | | **Taught little** | **Taught a lot** |
 | --- | --- | --- |
-| **High value** | **Automate it.** Then follow the hours it gives back. | **A person decides.** Software drafts, a person decides. The disagreements are the lesson. |
+| **High value** | **Automate it.** Then ask what the time went on. | **A person decides.** Software drafts, a person decides. The disagreements are the lesson. |
 | **Low value** | **Delete it.** No software needed. | **Keep a share.** Automate the volume, keep a set share for people, and call it a training budget. |
 
 Before anything goes in **Delete it**, ask whether a law, a contract, a client or another team needs it. Dull work can still be required.

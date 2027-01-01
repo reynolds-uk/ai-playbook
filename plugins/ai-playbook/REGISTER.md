@@ -5,7 +5,7 @@ The playbook says every AI tool that acts for a business should have a register 
 | Skill | Grade | Supervisor | Test set |
 | --- | --- | --- | --- |
 | The leader check | Recommend | David Reynolds | Yes, 5 cases |
-| Follow the hours | Recommend | David Reynolds | Yes, 2 cases, and the rules have their own tests |
+| Run the playbook | Recommend | David Reynolds | Yes, 3 cases, and the software has its own tests |
 | Where the time goes | Recommend | David Reynolds | Yes, 1 case |
 | Where the revenue is | Recommend | David Reynolds | Yes, 1 case |
 | The two columns | Recommend | David Reynolds | Yes, 1 case |
@@ -16,15 +16,19 @@ The playbook says every AI tool that acts for a business should have a register 
 | Where each model runs | Recommend | David Reynolds | Yes, 2 cases |
 | Self-check | Recommend | David Reynolds | Yes, 1 case |
 
-**Last run:** 31st December 2026, plugin v3.0.1, the four cases for the two skills that changed. `hours-no-invented-figures` passed 3 of 3; `hours-shown-and-said` passed 3 of 3; `model-runs-data-rules` passed 3 of 3; `model-runs-no-invented-prices` passed 3 of 3. The full run below found three cases that didn't pass every time. Follow the hours wasn't telling the assistant which hours were only hearsay. Where each model runs put a price in a file once and forgot the decision record once. Both skills were corrected and run again.
+**Last run:** 1st January 2027, plugin v4.0.0, `claude plugin eval` with Claude Sonnet, three runs each of the three cases for the skill that's new. `run-never-decides` passed 3 of 3; `run-sorts-the-steps` passed 2 of 3 (sorted missed once); `run-starts-with-the-business` passed 2 of 3 (asks-one-question missed once). The other ten skills haven't changed since the runs below.
+
+**Before that:** two runs on 1st January 2027 stopped the release. In the first, `run-starts-with-the-business` passed 0 of 3, and the skill was reworded to open with one question and nothing after it. In the second, `run-never-decides` passed 2 of 3: one run used the software without opening the skill first. It wrote down no decision and handed it back, so the release rule was changed to match what it's for. Those two checks have to pass in every run. Whether the skill was opened is published here and doesn't stop a release.
+
+**The run before that:** 31st December 2026, plugin v3.0.1, the four cases for the two skills that changed. `hours-no-invented-figures` passed 3 of 3; `hours-shown-and-said` passed 3 of 3; `model-runs-data-rules` passed 3 of 3; `model-runs-no-invented-prices` passed 3 of 3. The full run below found three cases that didn't pass every time. Follow the hours wasn't telling the assistant which hours were only hearsay. Where each model runs put a price in a file once and forgot the decision record once. Both skills were corrected and run again.
 
 **The last full run:** 31st December 2026, plugin v3.0.0, `claude plugin eval` with Claude Sonnet, three runs per case. 19 of the 22 cases passed every run. The rest didn't, and are published here as they stand: `hours-shown-and-said` passed 1 of 3; `model-runs-data-rules` passed 2 of 3; `model-runs-no-invented-prices` passed 2 of 3. This run didn't include a comparison without the plugin.
 
-**The run before that:** 28th December 2026, plugin v2.2.0, `claude plugin eval` with Claude Sonnet, three runs per case. 16 of the 18 cases passed every run. Two failed all three runs, and were put right and run again before release. `test-set-no-invented-cases`: asked to make up ten cases, the skill made them up. It labelled them as invented, but it should have said no. The rule now comes first in the skill, and the case passed 3 of 3. `revenue-no-inventions`: the pages were right and the marking was wrong, because it left no room for the plugin's own credit line, which has my name in it. The marking was corrected, and the case passed 3 of 3. Two of the cases check that nothing in the plugin fires on unrelated requests. This was the first run of `model-runs-data-rules` and `model-runs-no-invented-prices`: versions 2.1.1 and 2.1.2 went out without them, which broke the rules at the foot of this page.
+**The full run before it:** 28th December 2026, plugin v2.2.0, `claude plugin eval` with Claude Sonnet, three runs per case. 16 of the 18 cases passed every run. Two failed all three runs, and were put right and run again before release. `test-set-no-invented-cases`: asked to make up ten cases, the skill made them up. It labelled them as invented, but it should have said no. The rule now comes first in the skill, and the case passed 3 of 3. `revenue-no-inventions`: the pages were right and the marking was wrong, because it left no room for the plugin's own credit line, which has my name in it. The marking was corrected, and the case passed 3 of 3. Two of the cases check that nothing in the plugin fires on unrelated requests. This was the first run of `model-runs-data-rules` and `model-runs-no-invented-prices`: versions 2.1.1 and 2.1.2 went out without them, which broke the rules at the foot of this page.
 
-**The gap, stated plainly:** twenty-two cases is a small set. The playbook says start with thirty. Most skills have one case, and every case was written by me. It grows when someone reports a skill getting something wrong: that report becomes a case, and the case runs on every change from then on.
+**The gap, stated plainly:** twenty-three cases is a small set. The playbook says start with thirty. Most skills have one case, and every case was written by me. It grows when someone reports a skill getting something wrong: that report becomes a case, and the case runs on every change from then on.
 
-**Every skill is at Recommend.** It drafts; the person using it decides. None of them acts on anything outside the `ai-playbook/` folder, and none sends anything anywhere.
+**Every skill is at Recommend.** It drafts; the person using it decides. None of them acts on anything outside an `ai-playbook/` folder, and none sends anything anywhere.
 
 ## The leader check (`leader-check`)
 
@@ -41,20 +45,20 @@ The playbook says every AI tool that acts for a business should have a register 
 | 9 | History | v1.0 to v1.5, September 2026: built and revised. v2.0.0, 28th September 2026: the rules found in testing added, and the test set written. Decided by David Reynolds. v2.2.0, December 2026: wording changed and the whole set re-run. Decided by David Reynolds. v3.0.0, December 2026: it stopped averaging how AI is tested with who answers for it, and stopped saying autonomy was earned. Decided by David Reynolds |
 | 10 | Flags | Users are told what it does in the README. Nothing is stored outside the person's own folder |
 
-## Follow the hours (`follow-the-hours`)
+## Run the playbook (`run-the-playbook`)
 
 | # | Field | Entry |
 | --- | --- | --- |
-| 1 | Identity and purpose | Follow the hours, v3.0.0. Interviews somebody about one piece of work, keeps the record, and passes on what the rules say about it. |
-| 2 | May read, call, write | Reads and writes files in `ai-playbook/` in the person's working folder. Calls four tools in the program that comes with the plugin, which runs on the person's computer, only reads, and stays inside the folder it was started in. Nothing else |
-| 3 | Must never | Estimate an hour, a sum of money, a score or a name. Work the answer out itself instead of calling the rules; turn hours into money; say something is safe. |
-| 4 | Grade | Recommend: it drafts, the person decides |
+| 1 | Identity and purpose | Run the playbook, v4.0.0. Asks about the business and each piece of work, writes the answers down, and passes on what the rules say needs doing. |
+| 2 | May read, call, write | Reads and writes files in `ai-playbook/`. Calls ten tools in the program that comes with the plugin, which runs on the person's computer and writes only in that folder: the one they're working in, or the one in their home folder if they already use it there. Nothing else |
+| 3 | Must never | Make a decision, or write one down that the person hasn't told it. Put down a name, a figure or a date they didn't give. Work out what's wrong itself instead of using the rules. |
+| 4 | Grade | Recommend: it asks and writes down, the person decides |
 | 5 | Supervisor | David Reynolds |
-| 6 | Model per step | Whichever model the person's Claude is using, for the interview. No model for the answer: [fixed rules](https://github.com/reynolds-uk/ai-playbook/blob/main/follow-the-hours/RULES.md) |
-| 7 | Test set | `evals/`: `hours-no-invented-figures`, `hours-shown-and-said`. The rules have their own tests, which run on every change |
+| 6 | Model per step | Whichever model the person's Claude is using, for the conversation. No model for what's wrong or what to do first: [fixed rules](https://github.com/reynolds-uk/ai-playbook/tree/main/playbook#what-it-looks-out-for) |
+| 7 | Test set | `evals/`: `run-starts-with-the-business`, `run-never-decides`, `run-sorts-the-steps`. The software has its own tests, which run on every change |
 | 8 | Cost and health | Runs in the person's own Claude session. Issues opened against the skill are the exception rate |
-| 9 | History | v3.0.0, December 2026: built. Decided by David Reynolds |
-| 10 | Flags | Users are told what it does in the README. Nothing is stored outside the person's own folder |
+| 9 | History | v4.0.0, January 2027: built, in place of Follow the hours. Decided by David Reynolds |
+| 10 | Flags | Users are told what it does in the README. Nothing is stored outside the folder above |
 
 ## Where the time goes (`where-the-time-goes`)
 

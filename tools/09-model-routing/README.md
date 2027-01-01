@@ -6,6 +6,8 @@ Per step, never per workflow. Re-decide twice a year, or when prices move.
 
 Not every step deserves the most expensive model, and not every step can send its data anywhere. For each step, decide two things: which model passes your tests at the lowest cost, and where it runs. Rent it from the lab, license it through your cloud provider, host an open-weight model on machines you control, or run it on hardware you own. Data rules come first, whatever the cost.
 
+![Five steps of one workflow, each choosing whether its model is rented, licensed, hosted or run, all plugging into the layer you own.](../../images/where-the-model-runs.png)
+
 ## The four ways to source a model
 
 | | What it is | Choose it when |

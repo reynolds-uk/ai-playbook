@@ -8,6 +8,8 @@ Autonomy should be a grade that a piece of software earns against criteria writt
 
 The grades are for work a customer relies on. The search for what to sell next runs on [stages and gates](../03-stages-and-gates/), which are deliberately looser early on.
 
+![The way to earned autonomy goes up through evidence before it goes across. Going straight across is assuming: autonomy with nothing behind it.](../../images/autonomy-map.png)
+
 ## What to ask for
 
 The written criteria for each grade, dated before the first measurement, and the list of promotions and demotions. If nothing has ever been demoted, be suspicious of the promotions.

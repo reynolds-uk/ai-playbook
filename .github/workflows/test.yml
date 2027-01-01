@@ -21,8 +21,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
-      - name: Install it the way a person would, and run the demo
+      - name: Install it the way a person would, and run the made-up company
         run: |
           npm pack --silent
-          npm install --global --prefix "$RUNNER_TEMP/hours" ./follow-the-hours-*.tgz
-          cd "$RUNNER_TEMP" && ./hours/bin/hours demo
+          npm install --global --prefix "$RUNNER_TEMP/p" ./how-i-run-it-*.tgz
+          cd "$RUNNER_TEMP" && ./p/bin/how-i-run-it demo
