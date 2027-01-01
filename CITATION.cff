@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use or adapt the playbook, please credit it like this."
+title: "How I run it: a playbook for deciding where AI goes in a business"
+type: software
+authors:
+  - given-names: David
+    family-names: Reynolds
+    website: https://www.valuecreator.io
+version: 4.0.0
+date-released: 2027-01-01
+repository-code: https://github.com/reynolds-uk/ai-playbook
+url: https://ai.valuecreator.io/how-i-run-it
+license: CC-BY-4.0
+abstract: >-
+  Twelve tools for deciding where AI goes in a business, what to stop and who
+  does what next, and software that runs them: the strategy, a decision at each
+  stage, and the jobs and dates. Run it with npx how-i-run-it. The software in
+  the playbook folder is licensed under Apache 2.0.
+keywords:
+  - AI strategy
+  - AI governance
+  - product management
+  - decision making
+  - future of work

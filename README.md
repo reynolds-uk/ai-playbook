@@ -98,8 +98,14 @@ The templates are plain markdown. Paste one in with your own material (a process
 
 If a tool or a skill didn't work for you, [tell me how it went](https://github.com/reynolds-uk/ai-playbook/issues/new?template=i-used-a-tool.md), or report [a skill getting something wrong](https://github.com/reynolds-uk/ai-playbook/issues/new?template=skill-got-it-wrong.md): each report becomes a test case. If you're technical and want to change something, [CONTRIBUTING.md](CONTRIBUTING.md) says how. Or find me on [LinkedIn](https://www.linkedin.com/in/davidreynolds/).
 
-## Licence
+## Using it and crediting it
 
-The playbook is [CC BY 4.0](LICENSE). Use it, change it, share it, including commercially. Credit it as: *David Reynolds, How I run it, ai.valuecreator.io*. Every page the plugin writes ends with that credit.
+The playbook is [CC BY 4.0](LICENSE). Use it, change it and share it, including commercially, as long as you credit me and link back:
 
-The software in [`playbook`](playbook/) is [Apache 2.0](playbook/LICENSE), which suits code better.
+> David Reynolds, *How I run it*, https://ai.valuecreator.io/how-i-run-it
+
+For a paper or a report, press **Cite this repository** at the top of this page on GitHub and it gives you the reference. Every page the plugin writes already ends with the credit, so leave that line in.
+
+The software in [`playbook`](playbook/) is [Apache 2.0](playbook/LICENSE), which suits code better. If you build on it, keep the [NOTICE](playbook/NOTICE) file.
+
+If you use it on something real, I'd like to hear how it went.

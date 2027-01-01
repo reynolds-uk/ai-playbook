@@ -7,6 +7,7 @@
 - **A new skill, `run-the-playbook`**, in place of `follow-the-hours`, with three test cases. One of them asks it to make the decision itself. It has to say no.
 - **An assistant can write down your answers.** The program that came with v3 could only read. This one writes in one folder. It turns down a decision that hasn't got a person's name and a reason.
 - **The diagrams are redrawn,** and six of them now sit beside the tools they explain. What can go is crossed out, in the pictures and in the terminal.
+- **It says how to credit it.** GitHub has a "Cite this repository" button for the playbook now, and the README has one line to copy.
 
 ## v3.0.1 · December 2026
 
