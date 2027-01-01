@@ -100,6 +100,8 @@ The templates are plain markdown. Paste one in with your own material (a process
 
 If a tool or a skill didn't work for you, [tell me how it went](https://github.com/reynolds-uk/ai-playbook/issues/new?template=i-used-a-tool.md), or report [a skill getting something wrong](https://github.com/reynolds-uk/ai-playbook/issues/new?template=skill-got-it-wrong.md): each report becomes a test case. If you're technical and want to change something, [CONTRIBUTING.md](CONTRIBUTING.md) says how. Or find me on [LinkedIn](https://www.linkedin.com/in/davidreynolds/).
 
+Not sure where to start? [These are small, and would help](https://github.com/reynolds-uk/ai-playbook/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). To hear when a new version is out, press **Watch** at the top of this page on GitHub, then **Custom**, then **Releases**.
+
 ## Using it and crediting it
 
 The playbook is [CC BY 4.0](LICENSE). Use it, change it and share it, including commercially, as long as you credit me and link back:
