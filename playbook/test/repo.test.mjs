@@ -25,6 +25,11 @@ test("every version number agrees", () => {
   assert.equal(JSON.parse(text("package.json")).version, rules);
 });
 
+test("the citation file names the version people will get", () => {
+  const plugin = JSON.parse(text("plugins/ai-playbook/.claude-plugin/plugin.json")).version;
+  assert.match(text("CITATION.cff"), new RegExp(`^version: ${plugin.replaceAll(".", "\\.")}$`, "m"));
+});
+
 test("every link between files goes somewhere", () => {
   const broken = [];
   for (const f of tracked.filter((f) => f.endsWith(".md") && !f.includes("/evals/"))) {

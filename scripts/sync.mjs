@@ -4,7 +4,7 @@ import { cpSync, rmSync } from "node:fs";
 
 const from = new URL("../playbook/", import.meta.url);
 const to = new URL("../plugins/ai-playbook/playbook/", import.meta.url);
-export const COPIED = ["app.mjs", "assistant.mjs", "cli.mjs", "core.mjs", "example.mjs", "logo.mjs", "mcp.mjs", "pages.mjs", "screen.mjs", "sort.mjs", "store.mjs", "LICENSE"];
+export const COPIED = ["app.mjs", "assistant.mjs", "cli.mjs", "core.mjs", "example.mjs", "logo.mjs", "mcp.mjs", "pages.mjs", "screen.mjs", "sort.mjs", "store.mjs", "LICENSE", "NOTICE"];
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
   rmSync(to, { recursive: true, force: true });

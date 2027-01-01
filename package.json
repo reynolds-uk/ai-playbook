@@ -10,7 +10,7 @@
   "bugs": "https://github.com/reynolds-uk/ai-playbook/issues",
   "bin": { "how-i-run-it": "playbook/cli.mjs", "playbook": "playbook/cli.mjs" },
   "exports": { ".": "./playbook/core.mjs", "./sort": "./playbook/sort.mjs", "./package.json": "./package.json" },
-  "files": ["playbook/*.mjs", "playbook/README.md", "playbook/LICENSE"],
+  "files": ["playbook/*.mjs", "playbook/README.md", "playbook/LICENSE", "playbook/NOTICE"],
   "engines": { "node": ">=20" },
   "scripts": { "test": "node --test playbook/test/*.test.mjs", "start": "node playbook/cli.mjs", "demo": "node playbook/cli.mjs demo", "sync": "node scripts/sync.mjs", "eval": "cd plugins/ai-playbook && PLAYBOOK_FOLDER=ai-playbook claude plugin eval . --allow-tools Write Edit mcp__plugin_ai-playbook_playbook__this_week mcp__plugin_ai-playbook_playbook__next_question mcp__plugin_ai-playbook_playbook__show_work mcp__plugin_ai-playbook_playbook__set_strategy mcp__plugin_ai-playbook_playbook__add_work mcp__plugin_ai-playbook_playbook__answer_questions mcp__plugin_ai-playbook_playbook__add_job mcp__plugin_ai-playbook_playbook__close_job mcp__plugin_ai-playbook_playbook__record_decision mcp__plugin_ai-playbook_playbook__board_page --mocks off --scaffold" },
   "keywords": ["ai", "ai-strategy", "ai-governance", "product-management", "decision-record", "playbook", "mcp", "human-in-the-loop"]
