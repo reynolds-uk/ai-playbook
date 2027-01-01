@@ -2,6 +2,8 @@
 
 How I'd put AI into a business that runs on judgement and data, whether it sells advice, insurance, data or software. The reasoning is in [The layer you own](https://ai.valuecreator.io/read/the-layer-you-own), and the pictures are free to use from [ai.valuecreator.io/pictures](https://ai.valuecreator.io/pictures#services-architecture).
 
+![Models chosen for each step, one of them crossed out and replaced by a better one. Agents stand on the layer you own: one picture of the business, the register and your test set.](../images/services-architecture.png)
+
 ## In plain terms
 
 Every competitor can get the same models, and they get better and cheaper every few months. So the model shouldn't be where your advantage lives. For each step of the work, choose the model that suits that step: rented, licensed, hosted or run on your own machines. Then own the three things every model plugs into: a connected picture of the business, a register of what's running, and a test set of your own cases. Own those, and changing a model becomes a setting rather than a project.

@@ -12,6 +12,10 @@ The sorted list, with the deleted steps reported before anything automated. If n
 
 The reasoning is in [If the AI becomes the business, what is the business?](https://ai.valuecreator.io/read/value#delete-first)
 
+## Do it now
+
+`npx how-i-run-it` asks why each step is there and sorts them with you. It takes two or three minutes. The questions are in [the software's README](../../playbook/#delete-automate-or-augment).
+
 ## Files
 
 - [`sort.md`](sort.md): the sorting sheet.

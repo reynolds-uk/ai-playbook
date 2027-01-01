@@ -21,7 +21,7 @@ None of these moves up, whatever the score:
 - One of its mistakes was serious: somebody was harmed, misled or out of pocket, or could have been.
 - The standard was written after the test.
 
-Write the number of cases beside every percentage. 38 of 41 is 92.7%, and with so few cases the real rate could be as low as 82%. [How that's worked out](../../follow-the-hours/RULES.md).
+Write the number of cases beside every percentage. 38 of 41 is 92.7%, and with so few cases the real rate could be as low as 82%. That's the lower end of a 95% one-sided confidence interval, by the exact (Clopper-Pearson) method.
 
 ## Automatic demotion, back to Observe
 

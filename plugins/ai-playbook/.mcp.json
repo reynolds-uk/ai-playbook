@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "follow-the-hours": {
+    "playbook": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/follow-the-hours/cli.mjs", "mcp"]
+      "args": ["${CLAUDE_PLUGIN_ROOT}/playbook/cli.mjs", "mcp"]
     }
   }
 }

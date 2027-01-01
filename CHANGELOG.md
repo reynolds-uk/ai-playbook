@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.0 · January 2027
+
+- **The playbook is the tool now.** `npx how-i-run-it` starts with what the business has to get right this year, takes each piece of work through a few decisions, and keeps the jobs and dates in one place. It sorts the steps into delete, automate or augment by asking why each one is there, moves work through the five stages with a person deciding at each, and puts what needs somebody this week at the top.
+- **Follow the hours is gone.** It asked people to fill in too much about one piece of work, and it put the last step first. What was good about it has gone back where it belongs: the results in the software, and a better question in [the two columns](tools/04-two-columns/). Installing the old command now gives you a note that points here. Files it wrote are left alone, and the new tool doesn't read them.
+- **A new skill, `run-the-playbook`**, in place of `follow-the-hours`, with three test cases. One of them asks it to make the decision itself. It has to say no.
+- **An assistant can write down your answers.** The program that came with v3 could only read. This one writes in one folder. It turns down a decision that hasn't got a person's name and a reason.
+- **The diagrams are redrawn,** and six of them now sit beside the tools they explain. What can go is crossed out, in the pictures and in the terminal.
+
 ## v3.0.1 · December 2026
 
 - **The demo command works on new versions of npm.** npm 12 stopped installing straight from GitHub, so the command in v3.0.0 failed for anyone who had it. Follow the hours is on npm now: `npx follow-the-hours demo`.
@@ -8,7 +16,7 @@
 
 ## v3.0 · December 2026
 
-- **Follow the hours: software, for the first time.** AI gave you some hours back. What did you do with them? You keep one record for one piece of work, and fixed rules say where the hours went, what reached the accounts, whether the AI has earned what it does, whether people can still do the work, and the one thing to do first. Try it with `npx follow-the-hours demo`. It runs in a terminal, [on the site](https://ai.valuecreator.io/hours), in the Claude plugin and through any assistant that speaks MCP, all from [the same file of rules](follow-the-hours/rules.mjs).
+- **Follow the hours: software, for the first time.** AI gave you some hours back. What did you do with them? You keep one record for one piece of work, and fixed rules say where the hours went, what reached the accounts, whether the AI has earned what it does, whether people can still do the work, and the one thing to do first. Try it with `npx follow-the-hours demo`. It runs in a terminal, [on the site](https://ai.valuecreator.io/hours), in the Claude plugin and through any assistant that speaks MCP, all from the same file of rules.
 - **The leader check no longer tells anyone their AI has "earned" its autonomy.** It averaged two answers, so having a named owner could hide weak testing. It now gives three separate facts: how much AI does alone, how it's checked and who answers for it. If software is doing work with nobody's name on it, that's the first job.
 - **It doesn't invent a gap either.** If nothing stands out, it says so, and sends you to prove it on one tool.
 - **The self-check has no pass mark.** Five statements come first, whatever the rest looks like. "Well ahead" and "normal" are gone, because I had no figures behind them.

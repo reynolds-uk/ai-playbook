@@ -22,7 +22,7 @@ What makes a change easy to accept:
 
 `npm test` runs everything in about a second. There's nothing to install.
 
-- The rules are in `follow-the-hours/rules.mjs`. If you think a rule is wrong, open an issue and say what happened in your business. If you change one, change [RULES.md](follow-the-hours/RULES.md) with it, add a test that fails without your change, and raise the rules version.
+- The rules are in `playbook/core.mjs`, and the questions about each step are in `playbook/sort.mjs`. If you think a rule is wrong, open an issue and say what happened in your business. If you change one, change [the README](playbook/README.md) with it, add a test that fails without your change, and raise the version.
 - Run `npm run sync` afterwards. The plugin carries a copy, and the tests fail if the two differ.
 - No dependencies, no network calls and no AI model in the rules. That's what lets people trust the answer.
 
@@ -40,4 +40,4 @@ Skills should ask one thing at a time, suggest rather than decide, never invent 
 
 ## Licence
 
-The playbook is [CC BY 4.0](LICENSE). By sending a change, you agree it's shared under the same licence, credited as part of *How I run it*. Changes to the software in `follow-the-hours` are shared under its [Apache 2.0 licence](follow-the-hours/LICENSE).
+The playbook is [CC BY 4.0](LICENSE). By sending a change, you agree it's shared under the same licence, credited as part of *How I run it*. Changes to the software in `playbook` are shared under its [Apache 2.0 licence](playbook/LICENSE).

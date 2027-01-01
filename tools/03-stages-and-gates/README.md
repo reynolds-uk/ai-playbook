@@ -10,9 +10,15 @@ Be loose at the start and strict at the end. In ideation and design, being wrong
 
 I've used these five stages for years, helped develop them, and wrote them up as the [IDEAS framework](https://www.valuecreator.io/notes/ideas-framework).
 
+![Nine ideas go through five stages with a go or stop decision between each. Most are stopped, more of them early on, and one reaches scaling.](../../images/ideas-gates.png)
+
 ## What to ask for
 
 The gate sheet, dated before work started, and the list of things that were stopped. A programme that can't stop anything isn't making decisions.
+
+## Do it now
+
+`npx how-i-run-it` keeps every piece of work on one page with its stage, asks the question for each gate, and brings each decision back on the day you said.
 
 ## Files
 

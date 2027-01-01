@@ -1,21 +1,17 @@
 {
-  "name": "follow-the-hours",
-  "version": "1.0.1",
-  "description": "AI gave you some hours back. What did you do with them? One record per piece of work, read by fixed rules: where the hours went, what reached the accounts, whether the AI has earned its freedom, and whether people can still do the job.",
+  "name": "how-i-run-it",
+  "version": "1.0.0",
+  "description": "Decide where AI goes in your business, what to stop, and who does what next. A playbook you can run: strategy, decisions, jobs and dates, in a terminal or with any AI assistant.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "David Reynolds (https://ai.valuecreator.io)",
-  "homepage": "https://ai.valuecreator.io/hours",
+  "homepage": "https://ai.valuecreator.io/how-i-run-it",
   "repository": { "type": "git", "url": "git+https://github.com/reynolds-uk/ai-playbook.git" },
   "bugs": "https://github.com/reynolds-uk/ai-playbook/issues",
-  "bin": { "follow-the-hours": "follow-the-hours/cli.mjs", "hours": "follow-the-hours/cli.mjs" },
-  "exports": {
-    ".": { "types": "./follow-the-hours/rules.d.mts", "default": "./follow-the-hours/rules.mjs" },
-    "./record.schema.json": "./follow-the-hours/record.schema.json",
-    "./package.json": "./package.json"
-  },
-  "files": ["follow-the-hours/*.mjs", "follow-the-hours/*.mts", "follow-the-hours/*.json", "follow-the-hours/*.md", "follow-the-hours/LICENSE", "follow-the-hours/examples"],
+  "bin": { "how-i-run-it": "playbook/cli.mjs", "playbook": "playbook/cli.mjs" },
+  "exports": { ".": "./playbook/core.mjs", "./sort": "./playbook/sort.mjs", "./package.json": "./package.json" },
+  "files": ["playbook/*.mjs", "playbook/README.md", "playbook/LICENSE"],
   "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test follow-the-hours/test/*.test.mjs", "demo": "node follow-the-hours/cli.mjs demo", "sync": "node scripts/sync.mjs", "eval": "cd plugins/ai-playbook && claude plugin eval . --allow-tools Write Edit mcp__plugin_ai-playbook_follow-the-hours__how_to_ask mcp__plugin_ai-playbook_follow-the-hours__check_hours mcp__plugin_ai-playbook_follow-the-hours__what_changed mcp__plugin_ai-playbook_follow-the-hours__list_records --mocks off --scaffold" },
-  "keywords": ["ai", "ai-roi", "ai-governance", "decision-record", "mcp", "human-in-the-loop"]
+  "scripts": { "test": "node --test playbook/test/*.test.mjs", "start": "node playbook/cli.mjs", "demo": "node playbook/cli.mjs demo", "sync": "node scripts/sync.mjs", "eval": "cd plugins/ai-playbook && PLAYBOOK_FOLDER=ai-playbook claude plugin eval . --allow-tools Write Edit mcp__plugin_ai-playbook_playbook__this_week mcp__plugin_ai-playbook_playbook__next_question mcp__plugin_ai-playbook_playbook__show_work mcp__plugin_ai-playbook_playbook__set_strategy mcp__plugin_ai-playbook_playbook__add_work mcp__plugin_ai-playbook_playbook__answer_questions mcp__plugin_ai-playbook_playbook__add_job mcp__plugin_ai-playbook_playbook__close_job mcp__plugin_ai-playbook_playbook__record_decision mcp__plugin_ai-playbook_playbook__board_page --mocks off --scaffold" },
+  "keywords": ["ai", "ai-strategy", "ai-governance", "product-management", "decision-record", "playbook", "mcp", "human-in-the-loop"]
 }
