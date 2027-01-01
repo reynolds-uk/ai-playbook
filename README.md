@@ -110,4 +110,8 @@ For a paper or a report, press **Cite this repository** at the top of this page 
 
 The software in [`playbook`](playbook/) is [Apache 2.0](playbook/LICENSE), which suits code better. If you build on it, keep the [NOTICE](playbook/NOTICE) file.
 
+The two have their own version numbers. Releases on this page are the playbook and its Claude plugin. The number on [npm](https://www.npmjs.com/package/how-i-run-it) is the software's.
+
+Found a security problem? Please [tell me in private](SECURITY.md).
+
 If you use it on something real, I'd like to hear how it went.

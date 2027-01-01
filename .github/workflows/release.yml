@@ -5,11 +5,15 @@ on:
     paths: ['plugins/ai-playbook/.claude-plugin/plugin.json']
 permissions:
   contents: write
+concurrency:
+  group: release
+  cancel-in-progress: true
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Create a release if this version has none
         env:
           GH_TOKEN: ${{ github.token }}
