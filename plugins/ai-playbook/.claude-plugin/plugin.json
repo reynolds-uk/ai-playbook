@@ -1,7 +1,7 @@
 {
   "name": "ai-playbook",
   "description": "Run AI and product work from one place: what the business wants, the decisions on each piece of work, and the jobs and dates. With ten more exercises from How I run it (ai.valuecreator.io): the leader check, where the time goes, where the revenue is, the two columns, the test set, the register, a gate review, the curriculum grid, where each model runs and the self-check. Every skill writes into one ai-playbook/ folder.",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "author": {
     "name": "David Reynolds"
   },

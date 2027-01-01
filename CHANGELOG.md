@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.1 · January 2027
+
+- **It opens in a room of its own.** `npx how-i-run-it` used to open in the terminal. Now it opens a window in your browser: one question at a time, with your own work drawn beside it and the steps nobody needs crossed out. Then everything goes up on a wall, by stage. `npx how-i-run-it --terminal` is the old way, and it's still there.
+- **Your assistant can work in it with you.** Say "Run npx how-i-run-it brief and take me through what it says", and it opens the window first. What you tell it in the chat appears there as it's written down, and you can answer in either place.
+- **There's one on the site too,** at [ai.valuecreator.io/room](https://ai.valuecreator.io/room). There's nothing to install, and what you type stays in your browser.
+- **The window runs on your computer and can't be reached from anywhere else.** It has an address nobody can guess, other websites can't read it or write to it, and it stops by itself. It's the only network code in the software, and there are tests for each of those.
+- **It keeps the same files.** Nothing you've already written needs changing.
+
 ## v4.0 · January 2027
 
 - **The playbook is the tool now.** `npx how-i-run-it` starts with what the business has to get right this year, takes each piece of work through a few decisions, and keeps the jobs and dates in one place. It sorts the steps into delete, automate or augment by asking why each one is there, moves work through the five stages with a person deciding at each, and puts what needs somebody this week at the top.

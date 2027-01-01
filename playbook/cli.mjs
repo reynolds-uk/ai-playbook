@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// How I run it, from a terminal. No dependencies, no network, no AI model and no account.
+// How I run it, from a terminal. No dependencies, no AI model, no account, and nothing sent anywhere.
 import * as bot from "./assistant.mjs";
 import { AIMS, VERSION, longDate, readAll } from "./core.mjs";
 import { company } from "./example.mjs";
 import { boardPage, calendar, workPage } from "./pages.mjs";
+import { hasScreen, openRoom } from "./room.mjs";
 import { Trouble, findFolder, folderIn, openStore, todayHere } from "./store.mjs";
 
 const person = Boolean(process.stdin.isTTY && process.stdout.isTTY) && process.env.TERM !== "dumb";
@@ -33,8 +34,12 @@ const HELP = `
   ${b("For scripts")}
   ${ME} week                 What needs somebody this week. Ends with 1 if anything is late.
 
+  ${b("If you'd rather stay in the terminal")}
+  ${ME} --terminal           The same thing, without the window. Works after demo, add and open too.
+
   ${b("For an AI assistant")}
   ${ME} brief                Everything it needs to know, and what it can run.
+  ${ME} room                 Open the window, and say where it is.
   ${ME} connect              How to connect Claude, Cursor, Codex and others.
 
   It's kept in plain files in ai-playbook/, here or in your home folder. Nothing leaves
@@ -73,7 +78,20 @@ function pick(name) {
   return { s, id: s.find(name) };
 }
 const show = (out, flags) => say(flags.json ? JSON.stringify(out.data, null, 2) : out.text);
-const app = async (start) => (await import("./app.mjs")).run({ folder: findFolder(), today, start });
+const terminalApp = async (start) => (await import("./app.mjs")).run({ folder: findFolder(), today, start });
+/** The window when there's a screen to open it on, and the terminal when there isn't or they've asked for it. */
+async function app(start, flags = {}) {
+  if (flags.terminal || !hasScreen()) return terminalApp(start);
+  const at = start?.sandbox ? "demo" : start?.open ? `work-${start.open}` : start?.add ? "add" : start?.strategy ? "strategy" : "";
+  let room;
+  try {
+    room = await openRoom({ folder: findFolder(), at });
+  } catch (e) {
+    if (!(e instanceof Trouble)) throw e;
+    return terminalApp(start);
+  }
+  return say(`\n  ${b("How I run it")} ${room.opened ? "is open in your browser." : "is ready. Open this in your browser:"}\n  ${room.url}\n\n  ${room.opened ? "Close the window when you've finished. To" : "To"} stay in the terminal instead: ${ME} --terminal\n`);
+}
 
 function plainDemo() {
   say("\n  Larkfield Supplies, a made-up company, over one year.");
@@ -91,7 +109,7 @@ function plainDemo() {
 
 // Which options each command takes. Anything else is a mistake, and is said to be one.
 const TAKES = {
-  "": ["plain", "json"], demo: ["plain"], open: [], brief: ["json"], week: ["json"], strategy: ["json"], add: ["json", "id="], ask: ["json"], answer: ["json"], show: ["json"],
+  "": ["plain", "json", "terminal"], demo: ["plain", "terminal"], open: ["terminal"], room: ["stay="], brief: ["json"], week: ["json"], strategy: ["json", "terminal"], add: ["json", "id=", "terminal"], ask: ["json"], answer: ["json"], show: ["json"],
   job: ["json", "who=", "by="], decide: ["json", "by=", "why=", "next="], board: [], page: [], calendar: [], connect: [], mcp: ["read-only"], help: [], version: [],
 };
 function options(command, rest) {
@@ -134,30 +152,30 @@ async function main() {
   switch (command) {
     case "":
     case "brief": {
-      if (!command && person && !flags.plain && !flags.json) return app();
+      if (!command && person && !flags.plain && !flags.json) return app(undefined, flags);
       const folder = findFolder();
       const s = folder ? openStore(folder) : null;
       if (flags.json) return say(JSON.stringify({ how: bot.MANNERS, ...bot.deskText(s ?? openStore(folderIn(process.cwd())), today).data }, null, 2));
       return say(flags.plain && s ? bot.deskText(s, today).text : bot.brief(s, today, ME));
     }
     case "demo":
-      return person && !flags.plain ? app({ sandbox: true }) : plainDemo();
+      return person && !flags.plain ? app({ sandbox: true }, flags) : plainDemo();
     case "strategy": {
-      if (!first) return person ? app({ strategy: true }) : show(bot.askStrategy(findFolder() ? store().strategy() : {}), flags);
+      if (!first) return person ? app({ strategy: true }, flags) : show(bot.askStrategy(findFolder() ? store().strategy() : {}), flags);
       const v = others.length ? { [first]: first === "want" ? others.flatMap((x) => x.split(",")) : others.join(" ") } : readMaybe(first);
       if (typeof v === "string") throw new Trouble(`What's the answer to ${v}?`);
       return show(bot.tellStrategy(store({ make: true }), v), flags);
     }
     case "add": {
-      if (!first && person) return app({ add: true });
+      if (!first && person) return app({ add: true }, flags);
       if (!first) throw new Trouble(`Give it a name: ${ME} add "Supplier invoices"`);
       const out = bot.add(store({ make: true }), { name: first, id: flags.id, answers: others[0] ? readMaybe(others[0]) : {} }, today);
-      if (person && !flags.json) return app({ open: out.data.work });
+      if (person && !flags.json) return app({ open: out.data.work }, flags);
       return show(out, flags);
     }
     case "open": {
       const { s, id } = pick(first);
-      return person ? app({ open: id }) : say(bot.show(s.load(id), id, today).text);
+      return person ? app({ open: id }, flags) : say(bot.show(s.load(id), id, today).text);
     }
     case "ask": {
       const { s, id } = pick(first);
@@ -207,6 +225,11 @@ async function main() {
     case "page": {
       const { s, id } = pick(first);
       return say(`Written to ${s.write(`${id}.md`, workPage(s.load(id), today))}`);
+    }
+    case "room": {
+      if (flags.stay) return (await import("./room.mjs")).stay(flags.stay);
+      const room = await openRoom({ folder: findFolder() });
+      return say(room.opened ? `It's open in their browser. What you write down appears there as you go.\n${room.url}` : `There's no screen to open it on from here. If they're at this computer, they can open this in a browser:\n${room.url}\nIf not, carry on in the chat.`);
     }
     case "connect":
       return say(CONNECT);

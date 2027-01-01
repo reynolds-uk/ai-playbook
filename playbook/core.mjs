@@ -4,7 +4,7 @@
 // Plain functions: no files, no network, no clock and no AI model. Give them today's date when it matters.
 import { nextQuestion as nextAboutStep, place, readSteps, report } from "./sort.mjs";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 
 // ---------- the words
 

@@ -159,6 +159,15 @@ export function brief(store, today, me) {
     "A playbook for deciding where AI goes in a business, and a tool that runs it: the strategy, a few decisions about each piece of work, and the jobs and dates that keep it moving. Fixed rules, no AI model, nothing sent anywhere.",
     "",
   ];
+  out.push(
+    "How to start",
+    `1. Run: ${me} room`,
+    "   It opens a window on their screen, and what they tell you appears in it as you write it down. If it can't open, carry on here without it.",
+    ...(store?.ids().length ? ["2. Tell them what needs somebody this week, in the words below, and ask what they'd like to do first."] : [
+    "2. Say this, and nothing else before the first question: “I'll ask a few short questions about your business and where AI fits. It takes about five minutes, and ‘I don't know’ is a fine answer. You can answer here or in the window.” Leave the last sentence out if there's no window.",
+    "3. Ask the question below. Don't describe the tool, and don't add headings, stages or a plan of your own."]),
+    "",
+  );
   const q = store ? askStrategy(store.strategy()) : askStrategy({});
   if (store?.ids().length) out.push(deskText(store, today).text);
   else if (!q.data.done) out.push("Nothing has been written down yet. Start with the business. Ask this first:", "", q.text, "", `Then: ${me} strategy ${q.data.question.id} <answer>`);
@@ -175,6 +184,8 @@ export function brief(store, today, me) {
     `  ${me} job <work> <number> done         or dropped, or a new date`,
     `  ${me} decide <work> <decision> --by "<name>" --why "<reason>"`,
     `  ${me} board                            a page for the board`,
+    `  ${me} room                             the window again, if they've closed it`,
+    `  ${me} brief                            where things stand, if they've been answering in the window`,
     "  Add --json to any of these for data.",
     "", "How to behave", ...MANNERS.map((m) => `- ${m}`),
   );
